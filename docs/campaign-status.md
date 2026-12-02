@@ -14,3 +14,11 @@ Initial remote run: https://github.com/SaridakisStamatisChristos/Aetherlife/acti
 ## Successor campaign G — v1.1.0rc1
 
 PR #1 merged after exact-head six-job verification, main `7158fd94d51717591ea1f0e5625e68041034e981`. New branch `feature/campaign-g` is isolated. G1–G7 implemented and locally verified; G8 integration, G9 legacy regression and G10 experiments verified locally (102 non-browser tests, 20 matched legacy trajectories, 66 complete nested manifests). First complete CI run passed; palette repair requires exact-head re-verification. See [Campaign G](campaign-g.md) for precise contracts, decisions, limitations and evidence. H–K not started.
+
+Campaign G final repaired exact-head run [46993329153](https://github.com/SaridakisStamatisChristos/Aetherlife/actions/runs/46993329153) passed all six required jobs; PR #2 merged into main `37b9718c44796b831c9c6ba4734fe338ceaac6e7`.
+
+## Successor campaign H — v1.2.0rc1
+
+H1–H4 implemented and local scientific suite executed: novelty search/MAP-Elites/random control, held-out seeds, ecological niche metrics, paired hypotheses and ablations, versioned bounded CLI plans and evidence archives. H5 local verification and exact-head remote CI are separately tracked. See [Campaign H](campaign-h.md). Campaigns I–K remain unstarted. No automatic merge.
+
+H5 local gate: 155/155 non-browser tests, 316 scientific simulations repeated byte-identically across 19 non-manifest artifacts, independent CSV audit and packaged CLI smoke passed. Exact-head full CI pending; no browser test waived.

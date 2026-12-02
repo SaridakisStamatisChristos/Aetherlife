@@ -44,6 +44,9 @@ def main(argv=None):
             a.add_argument('--stride',type=int,default=0);a.add_argument('--style',choices=['clean','documentary'],default='clean')
         else:a.add_argument('--vary',required=True);a.add_argument('--seeds',default='1,2,3,4,5')
     a=sub.add_parser('export');a.add_argument('--run',required=True);a.add_argument('--format',choices=['png','mp4'],default='png');a.add_argument('--fps',type=int,default=30)
+    for cmd in ('discover','hypotheses'):
+        a=sub.add_parser(cmd);a.add_argument('--plan',required=True);a.add_argument('--out',required=True)
+    a=sub.add_parser('niches');a.add_argument('--checkpoint',required=True)
     args=p.parse_args(argv)
     try:
         if args.command=='serve':
@@ -54,6 +57,12 @@ def main(argv=None):
         elif args.command=='resume':result=run(load(args.checkpoint),args.steps,args.out,args.stride,style=args.style)
         elif args.command=='sweep':
             key,val=args.vary.split('=',1);result=sweep(args.preset,key,[json.loads(v) for v in val.split(',')],[int(s) for s in args.seeds.split(',')],args.steps,args.out)
+        elif args.command in ('discover','hypotheses'):
+            from .research import discover,hypotheses,read_plan
+            result=(discover if args.command=='discover' else hypotheses)(read_plan(args.plan),args.out)
+        elif args.command=='niches':
+            from .research import niches
+            result=niches(load(args.checkpoint))
         else:result=str(export(args.run,args.format,args.fps))
         print(json.dumps(result,allow_nan=False))
     except (ValueError,OSError,ArithmeticError,subprocess.SubprocessError) as e:p.exit(2,f'Error: {e}\n')

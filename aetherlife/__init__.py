@@ -1,2 +1,2 @@
 """Deterministic artificial-life laboratory."""
-__version__ = '1.1.0rc1'
+__version__ = '1.2.0rc1'

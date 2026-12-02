@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "preset": "evolution-islands",
+  "config": {"width": 32, "height": 32, "population": 100, "predators": 10, "cap": 300, "lineage_limit": 50000, "mating": "sexual", "encoding": "real"},
+  "seeds": [201, 202, 203, 204, 205, 206, 207, 208],
+  "steps": 100,
+  "bootstrap_seed": 8192,
+  "bootstrap_draws": 4000,
+  "alpha": 0.05,
+  "hypotheses": [
+    {"name": "resource-regrowth-quality", "metric": "quality", "control": {"regrowth": 0.005}, "treatment": {"regrowth": 0.08}, "alternative": "greater"},
+    {"name": "resource-heterogeneity-overlap", "metric": "role_overlap", "control": {"resource_contrast": 0.0}, "treatment": {"resource_contrast": 0.8}, "alternative": "two-sided"}
+  ],
+  "ablations": [
+    {"name": "mutation-ablation-diversity", "metric": "trait_diversity", "key": "mutation_p", "disabled_value": 0.0, "alternative": "greater"},
+    {"name": "recombination-ablation-quality", "metric": "quality", "key": "mating", "disabled_value": "asexual", "alternative": "two-sided"}
+  ]
+}
