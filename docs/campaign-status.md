@@ -13,4 +13,4 @@ Initial remote run: https://github.com/SaridakisStamatisChristos/Aetherlife/acti
 
 ## Successor campaign G — v1.1.0rc1
 
-PR #1 merged after exact-head six-job verification, main `7158fd94d51717591ea1f0e5625e68041034e981`. New branch `feature/campaign-g` is isolated. G1–G7 implemented and locally verified; G8 integration, G9 legacy regression and G10 experiments verified locally (101 non-browser tests, 20 matched legacy trajectories, 66 complete nested manifests). Full exact-head CI and browser screenshots remain required. See [Campaign G](campaign-g.md) for precise contracts, decisions, limitations and evidence. H–K not started.
+PR #1 merged after exact-head six-job verification, main `7158fd94d51717591ea1f0e5625e68041034e981`. New branch `feature/campaign-g` is isolated. G1–G7 implemented and locally verified; G8 integration, G9 legacy regression and G10 experiments verified locally (102 non-browser tests, 20 matched legacy trajectories, 66 complete nested manifests). First complete CI run passed; palette repair requires exact-head re-verification. See [Campaign G](campaign-g.md) for precise contracts, decisions, limitations and evidence. H–K not started.

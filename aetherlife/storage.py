@@ -132,7 +132,7 @@ def render(s,scale=5):
         b=np.sqrt(a['channel_b'])[...,None];rgb=np.clip(low+np.sqrt(field)[...,None]*[52,195,182]+b*[211,83,147],0,255).astype(np.uint8)
     elif s.model=='reaction-diffusion':
         rgb=np.clip(low+np.sqrt(field)[...,None]*[195,95,210]+(1-a['channel_u'])[...,None]*[18,110,90],0,255).astype(np.uint8)
-    elif s.model=='smoothlife':rgb=(low+np.sqrt(field)[...,None]*[100,175,227]).astype(np.uint8)
+    elif s.model=='smoothlife':rgb=np.clip(low+np.sqrt(field)[...,None]*[100,175,225],0,255).astype(np.uint8)
     img=Image.fromarray(rgb).resize((w*scale,h*scale),Image.Resampling.BILINEAR if s.model in ('multi-lenia','smoothlife','reaction-diffusion') else Image.Resampling.NEAREST); d=ImageDraw.Draw(img)
     if ecology:
         for (y,x),r in zip(a['pos'],a['role']):

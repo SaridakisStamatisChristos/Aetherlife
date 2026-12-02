@@ -214,3 +214,14 @@ def test_v1_checkpoint_fixture_compatibility():
             assert {k:v for k,v in a.extra.items() if k!='ledger'}=={k:v for k,v in b.extra.items() if k!='ledger'}
             for k,v in a.extra['ledger'].items():assert v==pytest.approx(b.extra['ledger'][k],abs=1e-12)
         else:assert a.extra==b.extra
+
+
+def test_smoothlife_palette_no_uint8_wrap():
+    from aetherlife.storage import render
+    s=initialize('smoothlife',dict(width=32,height=32),42)
+    s.arrays['field'][:]=1.
+    rgb=np.array(render(s,scale=1));assert np.all(rgb==[109,192,255])
+    s.arrays['field'][:]=0.
+    assert np.all(np.array(render(s,scale=1))==[9,17,30])
+    s.arrays['field'][:]=.25
+    rgb=np.array(render(s,scale=1));assert np.all(rgb==[59,104,142])
