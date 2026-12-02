@@ -1,0 +1,546 @@
+{
+  "lenia-coupling": [
+    {
+      "condition": 0,
+      "maximum": 1001.7470049736077,
+      "mean": 1001.7470049736077,
+      "median": 1001.7470049736077,
+      "metric": "channel_b_mass",
+      "minimum": 1001.7470049736077,
+      "n": 1,
+      "sd": 0.0,
+      "value": "0.0"
+    },
+    {
+      "condition": 0,
+      "maximum": 808.2860222454831,
+      "mean": 808.2860222454831,
+      "median": 808.2860222454831,
+      "metric": "mass",
+      "minimum": 808.2860222454831,
+      "n": 1,
+      "sd": 0.0,
+      "value": "0.0"
+    },
+    {
+      "condition": 1,
+      "maximum": 1120.9005674880905,
+      "mean": 1120.9005674880905,
+      "median": 1120.9005674880905,
+      "metric": "channel_b_mass",
+      "minimum": 1120.9005674880905,
+      "n": 1,
+      "sd": 0.0,
+      "value": "0.35"
+    },
+    {
+      "condition": 1,
+      "maximum": 740.7623899548503,
+      "mean": 740.7623899548503,
+      "median": 740.7623899548503,
+      "metric": "mass",
+      "minimum": 740.7623899548503,
+      "n": 1,
+      "sd": 0.0,
+      "value": "0.35"
+    },
+    {
+      "condition": 2,
+      "maximum": 0.0,
+      "mean": 0.0,
+      "median": 0.0,
+      "metric": "channel_b_mass",
+      "minimum": 0.0,
+      "n": 1,
+      "sd": 0.0,
+      "value": "0.8"
+    },
+    {
+      "condition": 2,
+      "maximum": 0.0,
+      "mean": 0.0,
+      "median": 0.0,
+      "metric": "mass",
+      "minimum": 0.0,
+      "n": 1,
+      "sd": 0.0,
+      "value": "0.8"
+    }
+  ],
+  "smoothlife-dt": [
+    {
+      "condition": 0,
+      "maximum": 7.701038983330843e-07,
+      "mean": 7.701038983330843e-07,
+      "median": 7.701038983330843e-07,
+      "metric": "mass",
+      "minimum": 7.701038983330843e-07,
+      "n": 1,
+      "sd": 0.0,
+      "value": "0.1"
+    },
+    {
+      "condition": 1,
+      "maximum": 2.3156112535994573e-14,
+      "mean": 2.3156112535994573e-14,
+      "median": 2.3156112535994573e-14,
+      "metric": "mass",
+      "minimum": 2.3156112535994573e-14,
+      "n": 1,
+      "sd": 0.0,
+      "value": "0.5"
+    }
+  ],
+  "smoothlife-initialization": [
+    {
+      "condition": 0,
+      "maximum": 9.817106375864255e-07,
+      "mean": 9.817106375864255e-07,
+      "median": 9.817106375864255e-07,
+      "metric": "mass",
+      "minimum": 9.817106375864255e-07,
+      "n": 1,
+      "sd": 0.0,
+      "value": "rings"
+    },
+    {
+      "condition": 1,
+      "maximum": 1683.3629112279941,
+      "mean": 1683.3629112279941,
+      "median": 1683.3629112279941,
+      "metric": "mass",
+      "minimum": 1683.3629112279941,
+      "n": 1,
+      "sd": 0.0,
+      "value": "patches"
+    }
+  ],
+  "gray-scott-feed": [
+    {
+      "condition": 0,
+      "maximum": 8821.146278840662,
+      "mean": 8817.857767380729,
+      "median": 8816.262406040008,
+      "metric": "channel_u_mass",
+      "minimum": 8816.164617261515,
+      "n": 3,
+      "sd": 2.8483541524690157,
+      "value": "0.035"
+    },
+    {
+      "condition": 0,
+      "maximum": 150.06302355484428,
+      "mean": 149.2577794285168,
+      "median": 149.59762801289548,
+      "metric": "mass",
+      "minimum": 148.11268671781065,
+      "n": 3,
+      "sd": 1.018614863282847,
+      "value": "0.035"
+    },
+    {
+      "condition": 1,
+      "maximum": 8879.23579867005,
+      "mean": 8865.021093548505,
+      "median": 8863.554132248275,
+      "metric": "channel_u_mass",
+      "minimum": 8852.273349727191,
+      "n": 3,
+      "sd": 13.540952508643821,
+      "value": "0.055"
+    },
+    {
+      "condition": 1,
+      "maximum": 173.241387695537,
+      "mean": 167.13699280077532,
+      "median": 167.82772487633008,
+      "metric": "mass",
+      "minimum": 160.34186583045891,
+      "n": 3,
+      "sd": 6.477441561840365,
+      "value": "0.055"
+    }
+  ],
+  "flock-alignment": [
+    {
+      "condition": 0,
+      "maximum": 0.8743611007101127,
+      "mean": 0.8552555703983039,
+      "median": 0.8562166888625048,
+      "metric": "mean_speed",
+      "minimum": 0.8351889216222943,
+      "n": 3,
+      "sd": 0.01960376788142272,
+      "value": "0.0"
+    },
+    {
+      "condition": 0,
+      "maximum": 0.125256006349629,
+      "mean": 0.061167775945224996,
+      "median": 0.04436422712903146,
+      "metric": "polarization",
+      "minimum": 0.013883094357014536,
+      "n": 3,
+      "sd": 0.05755650111883375,
+      "value": "0.0"
+    },
+    {
+      "condition": 1,
+      "maximum": 0.30419501686115424,
+      "mean": 0.24287028326529328,
+      "median": 0.23413464276015392,
+      "metric": "mean_speed",
+      "minimum": 0.19028119017457168,
+      "n": 3,
+      "sd": 0.05745714523774625,
+      "value": "0.12"
+    },
+    {
+      "condition": 1,
+      "maximum": 0.38241766254675374,
+      "mean": 0.35071398049646535,
+      "median": 0.35253340976335684,
+      "metric": "polarization",
+      "minimum": 0.31719086917928546,
+      "n": 3,
+      "sd": 0.03265143772322311,
+      "value": "0.12"
+    }
+  ],
+  "resource-contrast": [
+    {
+      "condition": 0,
+      "maximum": 600.0,
+      "mean": 600.0,
+      "median": 600.0,
+      "metric": "alive",
+      "minimum": 600.0,
+      "n": 5,
+      "sd": 0.0,
+      "value": "0.0"
+    },
+    {
+      "condition": 0,
+      "maximum": 0.09422953389721901,
+      "mean": 0.07643388553974967,
+      "median": 0.07023772903584091,
+      "metric": "gene_0_variance",
+      "minimum": 0.0657518431372549,
+      "n": 5,
+      "sd": 0.01226790819135845,
+      "value": "0.0"
+    },
+    {
+      "condition": 0,
+      "maximum": 9.0,
+      "mean": 7.2,
+      "median": 7.0,
+      "metric": "generation",
+      "minimum": 6.0,
+      "n": 5,
+      "sd": 1.3038404810405297,
+      "value": "0.0"
+    },
+    {
+      "condition": 0,
+      "maximum": 745.4700000000001,
+      "mean": 624.5051765974189,
+      "median": 637.0200000000002,
+      "metric": "mass",
+      "minimum": 529.77,
+      "n": 5,
+      "sd": 90.84758550705473,
+      "value": "0.0"
+    },
+    {
+      "condition": 0,
+      "maximum": 694.0,
+      "mean": 615.0,
+      "median": 597.0,
+      "metric": "sexual_births_total",
+      "minimum": 563.0,
+      "n": 5,
+      "sd": 53.43687865135837,
+      "value": "0.0"
+    },
+    {
+      "condition": 1,
+      "maximum": 600.0,
+      "mean": 600.0,
+      "median": 600.0,
+      "metric": "alive",
+      "minimum": 600.0,
+      "n": 5,
+      "sd": 0.0,
+      "value": "0.8"
+    },
+    {
+      "condition": 1,
+      "maximum": 0.10503489837242086,
+      "mean": 0.0793503451322141,
+      "median": 0.06954228732538767,
+      "metric": "gene_0_variance",
+      "minimum": 0.06753934943825025,
+      "n": 5,
+      "sd": 0.016068196689519268,
+      "value": "0.8"
+    },
+    {
+      "condition": 1,
+      "maximum": 8.0,
+      "mean": 7.0,
+      "median": 7.0,
+      "metric": "generation",
+      "minimum": 6.0,
+      "n": 5,
+      "sd": 1.0,
+      "value": "0.8"
+    },
+    {
+      "condition": 1,
+      "maximum": 781.5717336056877,
+      "mean": 645.571663080395,
+      "median": 626.1632648299563,
+      "metric": "mass",
+      "minimum": 586.7342486820853,
+      "n": 5,
+      "sd": 78.36284579922622,
+      "value": "0.8"
+    },
+    {
+      "condition": 1,
+      "maximum": 668.0,
+      "mean": 604.2,
+      "median": 585.0,
+      "metric": "sexual_births_total",
+      "minimum": 571.0,
+      "n": 5,
+      "sd": 40.678003884163246,
+      "value": "0.8"
+    }
+  ],
+  "mating-mode": [
+    {
+      "condition": 0,
+      "maximum": 600.0,
+      "mean": 398.2,
+      "median": 600.0,
+      "metric": "alive",
+      "minimum": 45.0,
+      "n": 5,
+      "sd": 278.6237606522459,
+      "value": "asexual"
+    },
+    {
+      "condition": 0,
+      "maximum": 0.0815917939254133,
+      "mean": 0.0586458873493796,
+      "median": 0.07428790208894015,
+      "metric": "gene_0_variance",
+      "minimum": 0.027907093662931162,
+      "n": 5,
+      "sd": 0.025617110745474677,
+      "value": "asexual"
+    },
+    {
+      "condition": 0,
+      "maximum": 7.0,
+      "mean": 6.4,
+      "median": 7.0,
+      "metric": "generation",
+      "minimum": 5.0,
+      "n": 5,
+      "sd": 0.8944271909999159,
+      "value": "asexual"
+    },
+    {
+      "condition": 0,
+      "maximum": 2246.860234267764,
+      "mean": 1718.3857948582374,
+      "median": 2112.6876882572747,
+      "metric": "mass",
+      "minimum": 794.0140111300743,
+      "n": 5,
+      "sd": 668.637882975644,
+      "value": "asexual"
+    },
+    {
+      "condition": 0,
+      "maximum": 0.0,
+      "mean": 0.0,
+      "median": 0.0,
+      "metric": "sexual_births_total",
+      "minimum": 0.0,
+      "n": 5,
+      "sd": 0.0,
+      "value": "asexual"
+    },
+    {
+      "condition": 1,
+      "maximum": 600.0,
+      "mean": 600.0,
+      "median": 600.0,
+      "metric": "alive",
+      "minimum": 600.0,
+      "n": 5,
+      "sd": 0.0,
+      "value": "sexual"
+    },
+    {
+      "condition": 1,
+      "maximum": 0.10503489837242086,
+      "mean": 0.0793503451322141,
+      "median": 0.06954228732538767,
+      "metric": "gene_0_variance",
+      "minimum": 0.06753934943825025,
+      "n": 5,
+      "sd": 0.016068196689519268,
+      "value": "sexual"
+    },
+    {
+      "condition": 1,
+      "maximum": 8.0,
+      "mean": 7.0,
+      "median": 7.0,
+      "metric": "generation",
+      "minimum": 6.0,
+      "n": 5,
+      "sd": 1.0,
+      "value": "sexual"
+    },
+    {
+      "condition": 1,
+      "maximum": 781.5717336056877,
+      "mean": 645.571663080395,
+      "median": 626.1632648299563,
+      "metric": "mass",
+      "minimum": 586.7342486820853,
+      "n": 5,
+      "sd": 78.36284579922622,
+      "value": "sexual"
+    },
+    {
+      "condition": 1,
+      "maximum": 668.0,
+      "mean": 604.2,
+      "median": 585.0,
+      "metric": "sexual_births_total",
+      "minimum": 571.0,
+      "n": 5,
+      "sd": 40.678003884163246,
+      "value": "sexual"
+    }
+  ],
+  "genotype-encoding": [
+    {
+      "condition": 0,
+      "maximum": 600.0,
+      "mean": 600.0,
+      "median": 600.0,
+      "metric": "alive",
+      "minimum": 600.0,
+      "n": 5,
+      "sd": 0.0,
+      "value": "real"
+    },
+    {
+      "condition": 0,
+      "maximum": 0.09680119403588966,
+      "mean": 0.07955245003097265,
+      "median": 0.08182196995754118,
+      "metric": "gene_0_variance",
+      "minimum": 0.06672277243036294,
+      "n": 5,
+      "sd": 0.011996533566771486,
+      "value": "real"
+    },
+    {
+      "condition": 0,
+      "maximum": 8.0,
+      "mean": 6.4,
+      "median": 6.0,
+      "metric": "generation",
+      "minimum": 5.0,
+      "n": 5,
+      "sd": 1.140175425099138,
+      "value": "real"
+    },
+    {
+      "condition": 0,
+      "maximum": 757.5890325676355,
+      "mean": 613.2526123447435,
+      "median": 597.5606244435943,
+      "metric": "mass",
+      "minimum": 506.32024964688793,
+      "n": 5,
+      "sd": 97.72557763826674,
+      "value": "real"
+    },
+    {
+      "condition": 0,
+      "maximum": 677.0,
+      "mean": 626.0,
+      "median": 600.0,
+      "metric": "sexual_births_total",
+      "minimum": 598.0,
+      "n": 5,
+      "sd": 37.71604433129222,
+      "value": "real"
+    },
+    {
+      "condition": 1,
+      "maximum": 600.0,
+      "mean": 600.0,
+      "median": 600.0,
+      "metric": "alive",
+      "minimum": 600.0,
+      "n": 5,
+      "sd": 0.0,
+      "value": "fixed8"
+    },
+    {
+      "condition": 1,
+      "maximum": 0.10503489837242086,
+      "mean": 0.0793503451322141,
+      "median": 0.06954228732538767,
+      "metric": "gene_0_variance",
+      "minimum": 0.06753934943825025,
+      "n": 5,
+      "sd": 0.016068196689519268,
+      "value": "fixed8"
+    },
+    {
+      "condition": 1,
+      "maximum": 8.0,
+      "mean": 7.0,
+      "median": 7.0,
+      "metric": "generation",
+      "minimum": 6.0,
+      "n": 5,
+      "sd": 1.0,
+      "value": "fixed8"
+    },
+    {
+      "condition": 1,
+      "maximum": 781.5717336056877,
+      "mean": 645.571663080395,
+      "median": 626.1632648299563,
+      "metric": "mass",
+      "minimum": 586.7342486820853,
+      "n": 5,
+      "sd": 78.36284579922622,
+      "value": "fixed8"
+    },
+    {
+      "condition": 1,
+      "maximum": 668.0,
+      "mean": 604.2,
+      "median": 585.0,
+      "metric": "sexual_births_total",
+      "minimum": 571.0,
+      "n": 5,
+      "sd": 40.678003884163246,
+      "value": "fixed8"
+    }
+  ]
+}

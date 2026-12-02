@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "preset": "gray-scott-garden",
+  "model": "reaction-diffusion",
+  "seed": 42,
+  "config": {
+    "width": 128,
+    "height": 128,
+    "diffusion_u": 0.16,
+    "diffusion_v": 0.08,
+    "feed": 0.035,
+    "kill": 0.062,
+    "dt": 0.5,
+    "spot_count": 12
+  },
+  "objective": "Seeded multiple reaction\u2013diffusion spots for richer pattern formation"
+}

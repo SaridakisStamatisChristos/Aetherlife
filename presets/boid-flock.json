@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "preset": "boid-flock",
+  "model": "boids",
+  "seed": 42,
+  "config": {
+    "width": 128,
+    "height": 128,
+    "boid_count": 180,
+    "perception": 8.0,
+    "separation_radius": 2.0,
+    "speed_limit": 1.5,
+    "cohesion": 0.035,
+    "alignment": 0.12,
+    "separation": 0.18
+  },
+  "objective": "Local alignment, cohesion and separation; measure polarization"
+}

@@ -1,6 +1,6 @@
 # AetherLife
 
-A CPU-only, offline-first artificial-life and computational ecology laboratory. **v1.0.0 — release-prepared source.** See the release PR for exact-head CI and merge status. Four model families and seven built-in experiments, interactive scientific canvas, deterministic CLI, portable checkpoints and reproducible matched-seed comparisons. No cloud services or LLM calls.
+A CPU-only, offline-first artificial-life and computational ecology laboratory. **v1.1.0rc1 — Campaign G release candidate.** v1.0.0 is merged and retained; see the Campaign G PR for exact-head CI and merge status. Nine model IDs and fifteen built-in scenarios, interactive scientific canvas, deterministic CLI, portable checkpoints and reproducible matched-seed comparisons. No cloud services or LLM calls.
 
 ## Start
 
@@ -37,6 +37,10 @@ aetherlife export --run runs/demo --format mp4 --fps 24
 
 Use a new output directory every time. `--config '{"width":64,"height":64}'` overrides preset fields (shell quoting varies by OS). See [model reference](docs/models.md), [reproducibility](docs/reproducibility.md), [experiments](docs/experiments.md), [campaign status](docs/campaign-status.md), [evidence ledger](docs/evidence-ledger.md) and [release checklist](docs/release-checklist.md). The original handoff is in [docs/handoff.md](docs/handoff.md).
 
+## Advanced artificial life (Campaign G)
+
+Two-channel Lenia, SmoothLife, Gray–Scott reaction–diffusion, exact toroidal flocking, spatially heterogeneous resources, two-parent recombination and real/fixed8 genotype encoding. All new models support live visualization, checkpoints, CLI runs, experimental sweeps and PNG/MP4 export. Original model contracts and v1 checkpoint compatibility are retained. See [Campaign G contracts, experiments and limits](docs/campaign-g.md). The optional neutral-drift model and research expansion H–K remain outside this campaign.
+
 ## Verify
 
 ```sh
@@ -46,6 +50,8 @@ python -m playwright install chromium
 python -m pytest -q
 python -m benchmarks.run
 python -m examples.release_experiments runs/release
+python -m examples.campaign_g_experiments runs/campaign-g
+python -m benchmarks.campaign_g
 ```
 
 FFmpeg export requires `ffmpeg` on PATH. The browser test requires working local Chromium navigation; do not skip it to certify v1.0. No scientific novelty, adaptation, consciousness or open-ended evolution claim is made. Copyright retained by owner; no redistribution license has been assigned.
