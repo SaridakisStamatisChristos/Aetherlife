@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "preset": "life-classics",
+  "model": "life",
+  "seed": 42,
+  "config": {
+    "width": 128,
+    "height": 128,
+    "boundary": "torus",
+    "pattern": "classics",
+    "density": 0.24,
+    "birth": [
+      3
+    ],
+    "survival": [
+      2,
+      3
+    ]
+  },
+  "objective": "Oscillator and glider behavior; no intelligence claim"
+}
