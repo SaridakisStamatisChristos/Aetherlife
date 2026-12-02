@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "preset": "life-highlife",
+  "model": "life",
+  "seed": 42,
+  "config": {
+    "width": 128,
+    "height": 128,
+    "boundary": "torus",
+    "pattern": "random",
+    "density": 0.24,
+    "birth": [
+      3,
+      6
+    ],
+    "survival": [
+      2,
+      3
+    ]
+  },
+  "objective": "Compare changed B36/S23 dynamics"
+}

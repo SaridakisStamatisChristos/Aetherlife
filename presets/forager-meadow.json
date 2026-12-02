@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "preset": "forager-meadow",
+  "model": "ecology",
+  "seed": 42,
+  "config": {
+    "width": 128,
+    "height": 128,
+    "boundary": "torus",
+    "population": 250,
+    "predators": 0,
+    "cap": 10000,
+    "regrowth": 0.03,
+    "rmax": 1.0,
+    "intake": 0.25,
+    "metabolism": 0.07,
+    "move_cost": 0.025,
+    "lifespan": 400,
+    "offspring_energy": 1.0,
+    "overhead": 0.1,
+    "efficiency": 0.7,
+    "mutation_p": 0.1,
+    "mutation_sigma": 0.08,
+    "lineage_limit": 100000
+  },
+  "objective": "Resource depletion and recovery"
+}

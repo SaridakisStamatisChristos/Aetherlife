@@ -40,7 +40,8 @@ def main(argv=None):
         if cmd!='resume':a.add_argument('--preset',choices=PRESETS,required=True)
         if cmd=='run':a.add_argument('--seed',type=int,default=42);a.add_argument('--config',type=json.loads,default={})
         if cmd=='resume':a.add_argument('--checkpoint',required=True)
-        if cmd!='sweep':a.add_argument('--stride',type=int,default=0)
+        if cmd!='sweep':
+            a.add_argument('--stride',type=int,default=0);a.add_argument('--style',choices=['clean','documentary'],default='clean')
         else:a.add_argument('--vary',required=True);a.add_argument('--seeds',default='1,2,3,4,5')
     a=sub.add_parser('export');a.add_argument('--run',required=True);a.add_argument('--format',choices=['png','mp4'],default='png');a.add_argument('--fps',type=int,default=30)
     args=p.parse_args(argv)
@@ -49,8 +50,8 @@ def main(argv=None):
             import uvicorn
             uvicorn.run('aetherlife.server:app',host=args.host,port=args.port);return
         if args.command=='list-presets':print('\n'.join(PRESETS));return
-        if args.command=='run':model,c=preset(args.preset,args.config);result=run(initialize(model,c,args.seed),args.steps,args.out,args.stride)
-        elif args.command=='resume':result=run(load(args.checkpoint),args.steps,args.out,args.stride)
+        if args.command=='run':model,c=preset(args.preset,args.config);result=run(initialize(model,c,args.seed),args.steps,args.out,args.stride,style=args.style)
+        elif args.command=='resume':result=run(load(args.checkpoint),args.steps,args.out,args.stride,style=args.style)
         elif args.command=='sweep':
             key,val=args.vary.split('=',1);result=sweep(args.preset,key,[json.loads(v) for v in val.split(',')],[int(s) for s in args.seeds.split(',')],args.steps,args.out)
         else:result=str(export(args.run,args.format,args.fps))

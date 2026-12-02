@@ -24,7 +24,17 @@ jobs:
       - name: Build and install package
         run: python -m pip install --no-deps .
       - name: Numeric, adversarial, replay, API and artifact verification
-        run: python -m pytest -q tests/test_models.py tests/test_storage.py tests/test_adversarial.py tests/test_api.py
+        run: python -m pytest -q tests/test_models.py tests/test_storage.py tests/test_adversarial.py tests/test_api.py tests/test_ecology_reference.py tests/test_presets.py
+      - name: Linux install script smoke
+        if: runner.os == 'Linux'
+        run: |
+          sh scripts/install.sh
+          sh scripts/aetherlife.sh list-presets
+      - name: Windows install script smoke
+        if: runner.os == 'Windows'
+        run: |
+          powershell -ExecutionPolicy Bypass -File scripts/install.ps1
+          powershell -ExecutionPolicy Bypass -File scripts/aetherlife.ps1 list-presets
       - name: CLI release example
         run: |
           aetherlife run --preset life-classics --seed 42 --steps 20 --stride 2 --out runs/ci-life
@@ -32,7 +42,7 @@ jobs:
           aetherlife sweep --preset scarcity-evolution --vary resource.regrowth=0.01,0.03 --seeds 1,2 --steps 10 --out runs/ci-sweep
           aetherlife export --run runs/ci-life --format png
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -45,11 +55,15 @@ jobs:
       - name: Full browser flow
         env:
           AETHERLIFE_SCREENSHOT: lab-smoke.png
+          AETHERLIFE_BROWSER_METRICS: browser-metrics.json
         run: python -m pytest -q tests/test_browser.py
+      - run: cat browser-metrics.json
       - uses: actions/upload-artifact@v4
         with:
           name: browser-evidence
-          path: lab-smoke.png
+          path: |
+            lab-smoke.png
+            browser-metrics.json
   scientific-artifacts:
     runs-on: ubuntu-latest
     timeout-minutes: 15

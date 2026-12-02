@@ -1,6 +1,7 @@
 """Matched-seed comparisons with individual run artifacts."""
 from pathlib import Path
 import statistics as stat
+import hashlib
 from .core import preset,config,integer
 from .models import initialize
 from .storage import run,json_write,csv_write
@@ -29,5 +30,6 @@ def sweep(name,key,values,seeds,steps,out,cancel=None,progress=None,overrides=No
             if cancel and cancel():break
         manifest['status']='complete' if manifest['completed']==len(configs)*len(seeds) else 'cancelled'
     except Exception as e:manifest.update(status='failed',failure=str(e));raise
-    finally:csv_write(out/'replicates.csv',rows);csv_write(out/'aggregate.csv',summary);json_write(out/'manifest.json',manifest)
+    finally:
+        csv_write(out/'replicates.csv',rows);csv_write(out/'aggregate.csv',summary);manifest['checksums']={f:hashlib.sha256((out/f).read_bytes()).hexdigest() for f in ('replicates.csv','aggregate.csv')};json_write(out/'manifest.json',manifest)
     return summary

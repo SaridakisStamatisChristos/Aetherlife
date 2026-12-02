@@ -20,7 +20,7 @@ def integer(v,lo,hi):
     return v
 
 def number(v,lo,hi):
-    if type(v) not in (int,float) or not math.isfinite(v) or not lo<=v<=hi: raise ValueError(f'expected finite number {lo}..{hi}: {v!r}')
+    if type(v) not in (int,float) or not lo<=v<=hi or not math.isfinite(v): raise ValueError(f'expected finite number {lo}..{hi}: {v!r}')
     return float(v)
 
 def config(model, overrides=None):

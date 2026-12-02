@@ -1,5 +1,5 @@
 """Loopback single-session laboratory; serialize commands and completed ticks."""
-import asyncio,threading,uuid,os
+import asyncio,threading,uuid,os,json
 from pathlib import Path
 from contextlib import asynccontextmanager
 from fastapi import FastAPI,Request,HTTPException,WebSocket,WebSocketDisconnect
@@ -116,7 +116,7 @@ def experiment(data:dict):
         def worker():
             try:
                 out=Path('runs')/ident;result=sweep(name,key,values,seeds,steps,out,cancel=stop.is_set,progress=progress,overrides=overrides)
-                with exp_lock:job.update(status='cancelled' if stop.is_set() else 'complete',results=result,path=str(out))
+                with exp_lock:job.update(status=json.loads((out/'manifest.json').read_text(encoding='utf8'))['status'],results=result,path=str(out))
             except Exception as e:
                 with exp_lock:job.update(status='failed',error=str(e))
         threading.Thread(target=worker,daemon=True).start();return dict(job)

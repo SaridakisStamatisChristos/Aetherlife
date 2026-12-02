@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "preset": "lenia-rings",
+  "model": "lenia",
+  "seed": 42,
+  "config": {
+    "width": 128,
+    "height": 128,
+    "radius": 13,
+    "ring_center": 0.5,
+    "ring_width": 0.15,
+    "mu": 0.15,
+    "sigma": 0.025,
+    "dt": 0.1
+  },
+  "objective": "Explore growth and kernel parameters; patterns may disappear"
+}

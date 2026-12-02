@@ -3,7 +3,7 @@ import csv, hashlib, io, json, os, platform, tempfile, zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 from .core import State, config, streams, canonical, digest, integer
 from .models import initialize, step, metrics
 from . import __version__
@@ -69,10 +69,13 @@ def restore(data):
                     if k in ('births','predation_deaths','other_deaths'): integer(v,0,c['cap'])
                     else: number(v,-1e-3 if k=='residual' else 0,1e15)
                 n=len(a['id']); integer(n,0,c['cap']); next_id=integer(extra['next_id'],n,c['lineage_limit']); lineage=extra['lineage']; integer(extra['mutations'],0,5*c['lineage_limit'])
-                if not isinstance(lineage,list) or len(lineage)!=next_id: raise ValueError('lineage length')
+                if not isinstance(lineage,list) or len(lineage)!=next_id or next_id<c['population']: raise ValueError('lineage length')
                 for i,row in enumerate(lineage):
                     if len(row)!=5 or any(type(v)!=int for v in row): raise ValueError('lineage schema')
                     ident,p,t,d,r=row
+                    if i<c['population']:
+                        if row!=[i,-1,0,0,int(i>=c['population']-c['predators'])]: raise ValueError('founder lineage mismatch')
+                    elif p<0: raise ValueError('unexpected founder')
                     if ident!=i or not -1<=p<i or not 0<=t<=tick or r not in (0,1) or (p==-1 and (t!=0 or d!=0)) or (p>=0 and (d!=lineage[p][3]+1 or t<=lineage[p][2] or r!=lineage[p][4])): raise ValueError('lineage invariant')
                 for k,shape,dtype in [('id',(n,),np.int64),('pos',(n,2),np.int64),('role',(n,),np.int8),('energy',(n,),np.float64),('age',(n,),np.int64),('parent',(n,),np.int64),('depth',(n,),np.int64),('genes',(n,5),np.float64)]:
                     if a[k].shape!=shape or a[k].dtype!=dtype or not np.isfinite(a[k]).all(): raise ValueError('invalid '+k)
@@ -107,24 +110,46 @@ def render(s,scale=5):
             x,y=int(x)*scale,int(y)*scale; color='#ff956a' if r else '#c1f4ff'; d.ellipse((x,y,x+scale-1,y+scale-1),fill=color)
     return img
 
-def png(s):
-    b=io.BytesIO(); render(s).save(b,format='PNG');return b.getvalue()
+def documentary(s):
+    """Clean 1280x720 documentary layout using only measured simulation state."""
+    canvas=Image.new('RGB',(1280,720),'#0b111c');d=ImageDraw.Draw(canvas)
+    def text(x,y,value,size=20,color='#dbeef2'):
+        d.text((x,y),str(value),fill=color,font=ImageFont.load_default(size=size))
+    d.rectangle((0,0,1280,5),fill='#70e1c4');text(42,27,'AETHERLIFE  /  FIELD NOTES',19,'#70e1c4');text(42,56,'Computational ecology laboratory',31)
+    d.rounded_rectangle((38,117,702,680),radius=15,fill='#111d2a',outline='#34465a',width=2)
+    world=render(s,scale=6);world.thumbnail((530,530),Image.Resampling.NEAREST);canvas.paste(world,(370-world.width//2,399-world.height//2))
+    d.rounded_rectangle((726,117,1240,680),radius=15,fill='#111d2a',outline='#34465a',width=2)
+    m=metrics(s);text(750,140,s.model.upper()+' / CPU SIMULATION',20,'#a2b7c8');text(750,180,f'TICK {s.tick:05d}',44,'#70e1c4');text(750,240,f'Seed {s.seed}  /  {s.cfg["width"]} x {s.cfg["height"]}',20)
+    keys=[('alive','Living agents' if s.model!='life' else 'Living cells'),('foragers','Foragers'),('predators','Predators'),('mass','Resource mass' if s.model in ('ecology','genetics') else 'Field mass'),('mean_energy','Mean agent energy'),('generation','Max generation')]
+    y=284
+    for k,label in keys:
+        if k not in m:continue
+        value=m[k];text(752,y,label,18,'#a2b7c8');text(1025,y,f'{value:.2f}' if isinstance(value,float) else str(value),21);d.line((750,y+29,1214,y+29),fill='#25394b');y+=47
+    text(750,610,'Mint: resources / cells',17,'#70e1c4')
+    if s.model in ('ecology','genetics'):text(750,635,'Cyan: foragers  /  Coral: predators',16,'#ffb997')
+    text(42,690,'DETERMINISTIC MODEL  /  OBSERVATIONS, NOT BIOLOGICAL CLAIMS',15,'#a2b7c8')
+    return canvas
+
+def png(s,style='clean'):
+    if style not in ('clean','documentary'):raise ValueError('unknown render style')
+    b=io.BytesIO(); (documentary(s) if style=='documentary' else render(s)).save(b,format='PNG');return b.getvalue()
 
 def csv_write(path,rows):
     keys=sorted(set().union(*(row.keys() for row in rows)),key=lambda k:(k!='tick',k)); b=io.StringIO(); w=csv.DictWriter(b,fieldnames=keys);w.writeheader();w.writerows(rows);atomic(path,b.getvalue().encode())
 
 def utc(): return datetime.now(timezone.utc).isoformat()
 
-def run(s,steps,out,stride=0,cancel=None):
+def run(s,steps,out,stride=0,cancel=None,style='clean'):
     integer(steps,0,10000-s.tick);integer(stride,0,10000)
+    if style not in ('clean','documentary'):raise ValueError('unknown render style')
     if stride and steps//stride>500: raise ValueError('maximum 500 recorded frames')
     out=Path(out);out.mkdir(parents=True,exist_ok=False); start=s.tick
     from importlib.metadata import version
-    manifest=dict(schema=SCHEMA,model_version=1,dependencies={k:version(k) for k in ('numpy','Pillow','fastapi','uvicorn','websockets')},version=__version__,model=s.model,seed=s.seed,config_hash=digest(s.cfg),rng='PCG64',numpy=np.__version__,python=platform.python_version(),platform=platform.platform(),start=utc(),initial_tick=start,requested_steps=steps,status='running',record_stride=stride)
+    manifest=dict(schema=SCHEMA,model_version=1,dependencies={k:version(k) for k in ('numpy','Pillow','fastapi','uvicorn','websockets')},version=__version__,model=s.model,seed=s.seed,config_hash=digest(s.cfg),rng='PCG64',numpy=np.__version__,python=platform.python_version(),platform=platform.platform(),start=utc(),initial_tick=start,requested_steps=steps,status='running',record_stride=stride,render_style=style)
     json_write(out/'config.json',s.cfg);json_write(out/'manifest.json',manifest);rows=[metrics(s)]; failure=None; frame_bytes=0
     def record():
         nonlocal frame_bytes
-        data=png(s); frame_bytes+=len(data)
+        data=png(s,style); frame_bytes+=len(data)
         if frame_bytes>MAX_FRAME_BYTES: raise ValueError('recording byte budget exceeded')
         atomic(out/'frames'/f'{s.tick:06d}.png',data)
     try:

@@ -19,7 +19,7 @@ def main(root):
         for seed in [1,2,3,4,5]:
             m,c=preset('predator-prey',dict(width=48,height=48,population=100+predators,predators=predators,cap=1000));r=run(initialize(m,c,seed),100,root/f'predators-{predators}-seed-{seed}');rows.append(dict(condition=predators,seed=seed,**r))
     csv_write(root/'predator-replicates.csv',rows)
-    m,c=preset('predator-prey',dict(width=96,height=96,population=250,predators=30,cap=1500));run(initialize(m,c,42),120,root/'film-demo',2)
+    m,c=preset('predator-prey',dict(width=96,height=96,population=250,predators=30,cap=1500));run(initialize(m,c,42),120,root/'film-demo',2,style='documentary')
     import shutil
     if shutil.which('ffmpeg'):export(root/'film-demo','mp4',24)
     json_write(root/'methodology.json',dict(command='python -m examples.release_experiments <new-directory>',seed_sets='fixed in source before execution',limitation='toy model, no inference of adaptation or statistical significance; matched founder positions and genes for predator comparison'))

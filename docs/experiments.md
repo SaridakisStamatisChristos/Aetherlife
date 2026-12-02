@@ -7,6 +7,6 @@ Exact reproducible command: `python -m examples.release_experiments runs/release
 - Scarcity: regrowth .01 vs .08, 5 matched seeds, 100 ticks. Population cap can dominate outcome.
 - Predators: 0 vs 20, 100 matched initial foragers, 5 seeds, 100 ticks. Added predators have energy, so total initial energy differs by design. Founder forager positions/genes verified equal; subsequent random draw sequences can diverge.
 - Mutation: p=0 vs .2, 5 matched seeds, 100 ticks. Count attempted mutations and compare variance; not evidence of adaptation by itself.
-- Film: 96x96 predator/prey, 120 ticks, stride 2, seed 42, 24 fps. Real H.264 encode, verified with FFprobe (61 frames, 480x480). Clean simulation footage, not a narrated documentary.
+- Film: 96x96 predator/prey, 120 ticks, stride 2, seed 42, 24 fps. Real H.264 encode, verified with FFprobe (61 frames, 1280x720). Documentary-style field-notes overlay, not a narrated documentary.
 
 Workloads and exact measurements in `benchmark-results.json`. Timings exclude visualization and metrics serialization except separately timed checkpoint and PNG. Dense workload 10,000 stationary foragers in one cell, no energy costs to retain population; mixed predator crowding tested separately for conservation but not a dedicated 10,000-agent predator benchmark. Not a SOTA comparison.
