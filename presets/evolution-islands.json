@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "preset": "evolution-islands",
+  "model": "evolution",
+  "seed": 42,
+  "config": {
+    "width": 128,
+    "height": 128,
+    "boundary": "torus",
+    "population": 400,
+    "predators": 40,
+    "cap": 10000,
+    "regrowth": 0.04,
+    "rmax": 1.0,
+    "intake": 0.25,
+    "metabolism": 0.07,
+    "move_cost": 0.025,
+    "lifespan": 400,
+    "offspring_energy": 1.0,
+    "overhead": 0.1,
+    "efficiency": 0.7,
+    "mutation_p": 0.1,
+    "mutation_sigma": 0.08,
+    "lineage_limit": 100000,
+    "resource_contrast": 0.8,
+    "mating": "sexual",
+    "encoding": "fixed8"
+  },
+  "objective": "Heterogeneous regrowth, two-parent reproduction and 8-bit genotype encoding"
+}

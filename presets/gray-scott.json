@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "preset": "gray-scott",
+  "model": "reaction-diffusion",
+  "seed": 42,
+  "config": {
+    "width": 128,
+    "height": 128,
+    "diffusion_u": 0.16,
+    "diffusion_v": 0.08,
+    "feed": 0.035,
+    "kill": 0.062,
+    "dt": 0.5,
+    "spot_count": 1
+  },
+  "objective": "Two-field Gray\u2013Scott reaction\u2013diffusion from one central patch"
+}

@@ -10,3 +10,7 @@ Exact reproducible command: `python -m examples.release_experiments runs/release
 - Film: 96x96 predator/prey, 120 ticks, stride 2, seed 42, 24 fps. Real H.264 encode, verified with FFprobe (61 frames, 1280x720). Documentary-style field-notes overlay, not a narrated documentary.
 
 Workloads and exact measurements in `benchmark-results.json`. Timings exclude visualization and metrics serialization except separately timed checkpoint and PNG. Dense workload 10,000 stationary foragers in one cell, no energy costs to retain population; mixed predator crowding tested separately for conservation but not a dedicated 10,000-agent predator benchmark. Not a SOTA comparison.
+
+## Campaign G experimental suite
+
+Run `python -m examples.campaign_g_experiments runs/campaign-g` and `python -m benchmarks.campaign_g`. Fixed seed/config definitions and measured aggregates are in [Campaign G](campaign-g.md) and `campaign-g-evidence/`. Ring-to-patch initialization was an explicitly exploratory follow-up after the ring control decayed; keep the negative control. Categorical and numeric comparisons, per-run manifests, all raw metrics, and video frames are regenerated in CI. Do not treat deterministic ring seeds as independent replicates.

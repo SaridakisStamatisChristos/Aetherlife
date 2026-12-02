@@ -17,12 +17,21 @@ def test_lab_browser(tmp_path):
             page.locator('#brush').click();page.locator('#world').click(position={'x':300,'y':300});page.wait_for_function("document.querySelector('#inspect').textContent.includes('value')");page.locator('#brush').click()
             for preset in ['lenia-rings','predator-prey','scarcity-evolution']:
                 page.select_option('#preset',preset);page.locator('#reset').click();page.wait_for_function("document.querySelector('#tick').textContent==='0'");page.locator('#step').click();page.wait_for_function("document.querySelector('#tick').textContent==='1'")
+            for preset,model,metric in [('lenia-duet','multi-lenia','channel_b_mass'),('smoothlife-bloom','smoothlife','mass'),('smoothlife-rings','smoothlife','mass'),('gray-scott','reaction-diffusion','channel_u_mass'),('gray-scott-garden','reaction-diffusion','channel_u_mass'),('boid-flock','boids','polarization'),('evolution-clonal','evolution','sexual_births_total'),('evolution-islands','evolution','sexual_births_total')]:
+                page.select_option('#preset',preset);page.locator('#reset').click();page.wait_for_function("model=>state.model===model&&state.tick===0",arg=model);page.locator('#step').click();page.wait_for_function("state.tick===1");assert page.locator('#metric option[value='+metric+']').count()==1
+                page.locator('#world').click(position={'x':300,'y':300});assert 'value' in page.locator('#inspect').inner_text()
+                if model=='multi-lenia':assert 'channel_b' in page.locator('#inspect').inner_text()
+                if model=='reaction-diffusion':assert 'channel_u' in page.locator('#inspect').inner_text()
+                if model=='boids':assert 'headings' in page.locator('#legend').inner_text()
+                if os.getenv('AETHERLIFE_SCREENSHOT'):page.screenshot(path=str(Path(os.environ['AETHERLIFE_SCREENSHOT']).with_name('lab-g-'+preset+'.png')),full_page=True)
+            page.select_option('#key','mating');assert page.locator('#values').input_value()=='sexual,asexual';page.locator('#seeds').fill('1,2');page.locator('#steps').fill('4');page.locator('#compare').click();page.locator('#progress').filter(has_text='complete').wait_for(timeout=30000);assert 'asexual' in page.locator('#results').inner_text()
+            page.select_option('#preset','scarcity-evolution');page.locator('#reset').click();page.wait_for_function("state.model==='genetics'&&state.tick===0")
             page.locator('#play').click();page.wait_for_function("Number(document.querySelector('#tick').textContent)>2");page.locator('#pause').click();page.wait_for_function("document.querySelector('#mode').textContent==='Paused'")
             with page.expect_download() as download:page.get_by_text('Save checkpoint',exact=True).click()
             cp=tmp_path/'checkpoint.npz';download.value.save_as(cp);old_session=page.locator('body').get_attribute('data-session');page.locator('#load').set_input_files(cp);page.wait_for_function("old=>document.body.dataset.session!==old",arg=old_session);assert page.locator('#mode').inner_text()=='Paused'
             with page.expect_download() as download:page.get_by_text('PNG export',exact=True).click()
             assert download.value.suggested_filename=='world.png'
-            page.locator('#values').fill('0.01,0.03');page.locator('#seeds').fill('1,2');page.locator('#steps').fill('4');page.locator('#compare').click();page.locator('#progress').filter(has_text='complete').wait_for(timeout=30000);assert page.locator('#results tr').count()>2
+            page.locator('#values').fill('0.01,0.03');page.locator('#seeds').fill('1,2');page.locator('#steps').fill('4');page.locator('#compare').click();page.locator('#progress').filter(has_text='complete').wait_for(timeout=30000);page.wait_for_function("!document.querySelector('#results').textContent.includes('asexual')&&document.querySelector('#results').textContent.includes('0.030')");assert page.locator('#results tr').count()>2
             assert not errors,errors
             # Actual canvas redraw cadence; this measures renderer capacity, not snapshot arrival.
             samples=page.evaluate('''async()=>{let intervals=[],draws=[],previous=null;for(let i=0;i<60;i++){let stamp=await new Promise(requestAnimationFrame);if(previous!==null)intervals.push(stamp-previous);previous=stamp;let start=performance.now();draw();draws.push(performance.now()-start)}return {intervals,draws}}''')
