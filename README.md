@@ -1,10 +1,10 @@
 # AetherLife
 
-A CPU-only, offline-first artificial-life and computational ecology laboratory. **0.9.0rc1 — release candidate, not a certified v1.0.** Four model families and seven built-in experiments, interactive scientific canvas, deterministic CLI, portable checkpoints and reproducible matched-seed comparisons. No cloud services or LLM calls.
+A CPU-only, offline-first artificial-life and computational ecology laboratory. **v1.0.0 — release-prepared source.** See the release PR for exact-head CI and merge status. Four model families and seven built-in experiments, interactive scientific canvas, deterministic CLI, portable checkpoints and reproducible matched-seed comparisons. No cloud services or LLM calls.
 
 ## Start
 
-Python 3.11–3.13 (3.11/3.12 Windows/Linux acceptance pending CI). Install once with internet access for dependencies; use offline thereafter. FFmpeg is optional for video.
+Python 3.11–3.13 (3.11/3.12 Windows/Linux verified in the revision-2 CI matrix). Install once with internet access for dependencies; use offline thereafter. FFmpeg is optional for video.
 
 Windows PowerShell, from the repository root:
 
@@ -49,3 +49,5 @@ python -m examples.release_experiments runs/release
 ```
 
 FFmpeg export requires `ffmpeg` on PATH. The browser test requires working local Chromium navigation; do not skip it to certify v1.0. No scientific novelty, adaptation, consciousness or open-ended evolution claim is made. Copyright retained by owner; no redistribution license has been assigned.
+
+Verified implementation: [CI matrix](https://github.com/SaridakisStamatisChristos/Aetherlife/actions/runs/46987045886) and [actual Chromium screenshot/timing artifact](https://github.com/SaridakisStamatisChristos/Aetherlife/actions/runs/46987045886/artifacts/15663670898). Release authorization and exact-head verification are tracked in [PR #1](https://github.com/SaridakisStamatisChristos/Aetherlife/pull/1).
