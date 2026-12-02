@@ -1,0 +1,1 @@
+{"command":"python -m examples.release_experiments <new-directory>","limitation":"toy model, no inference of adaptation or statistical significance; matched founder positions and genes for predator comparison","seed_sets":"fixed in source before execution"}

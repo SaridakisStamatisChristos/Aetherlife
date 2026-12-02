@@ -1,0 +1,30 @@
+import os,subprocess,sys,time,socket,urllib.request
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+def test_lab_browser(tmp_path):
+    with socket.socket() as sock:sock.bind(('127.0.0.1',0));port=sock.getsockname()[1]
+    url=f'http://127.0.0.1:{port}';p=subprocess.Popen([sys.executable,'-m','aetherlife.cli','serve','--port',str(port)],cwd=Path(__file__).resolve().parents[1],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+    try:
+        for _ in range(100):
+            try:
+                with urllib.request.urlopen(url,timeout=.5) as r:assert r.status==200
+                break
+            except OSError:time.sleep(.1)
+        else:raise AssertionError('server did not start')
+        with sync_playwright() as pw:
+            browser=pw.chromium.launch(executable_path=os.getenv('AETHERLIFE_CHROMIUM') or None,args=['--no-sandbox']);page=browser.new_page(viewport={'width':1440,'height':1000});errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.goto(url);page.locator('#connection').filter(has_text='connected').wait_for();page.locator('#step').click();page.wait_for_function("document.querySelector('#tick').textContent==='1'")
+            page.locator('#brush').click();page.locator('#world').click(position={'x':300,'y':300});page.wait_for_function("document.querySelector('#inspect').textContent.includes('value')");page.locator('#brush').click()
+            for preset in ['lenia-rings','predator-prey','scarcity-evolution']:
+                page.select_option('#preset',preset);page.locator('#reset').click();page.wait_for_function("document.querySelector('#tick').textContent==='0'");page.locator('#step').click();page.wait_for_function("document.querySelector('#tick').textContent==='1'")
+            page.locator('#play').click();page.wait_for_function("Number(document.querySelector('#tick').textContent)>2");page.locator('#pause').click();page.wait_for_function("document.querySelector('#mode').textContent==='Paused'")
+            with page.expect_download() as download:page.get_by_text('Save checkpoint',exact=True).click()
+            cp=tmp_path/'checkpoint.npz';download.value.save_as(cp);page.locator('#load').set_input_files(cp);page.wait_for_function("document.querySelector('#mode').textContent==='Paused'")
+            with page.expect_download() as download:page.get_by_text('PNG export',exact=True).click()
+            assert download.value.suggested_filename=='world.png'
+            page.locator('#values').fill('0.01,0.03');page.locator('#seeds').fill('1,2');page.locator('#steps').fill('4');page.locator('#compare').click();page.locator('#progress').filter(has_text='complete').wait_for(timeout=30000);assert page.locator('#results tr').count()>2
+            assert not errors,errors
+            screenshot=os.getenv('AETHERLIFE_SCREENSHOT')
+            if screenshot:page.screenshot(path=screenshot,full_page=True)
+            browser.close()
+    finally:p.terminate();p.wait(timeout=10)
