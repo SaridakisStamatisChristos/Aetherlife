@@ -28,3 +28,11 @@ H final exact-head CI [46998549956](https://github.com/SaridakisStamatisChristos
 ## Successor campaign I — v1.3.0rc1
 
 I1–I6 implemented and locally verified for CPU: profiled C++/SSE2/NumPy/Numba paths, exact Life differential, optional boid JIT, bounded spawn-based parallel research/sweeps, 632-simulation audit and actual benchmarks. I4 optional CUDA implementation present; real device execution unverified (no GPU/CuPy). I7 local gate 190/190 non-browser tests; remote full CI required. See [Campaign I](campaign-i.md). J–K not started. No automatic merge.
+
+Campaign I exact-head CI [47047553445](https://github.com/SaridakisStamatisChristos/Aetherlife/actions/runs/47047553445) passed all six jobs; PR #4 merged into main `de6ccc1d93a3deef45e0e6b3ad9b738a70c0d11f`. GPU execution remains unverified.
+
+## Successor campaign J — v1.4.0rc1
+
+J1–J5 implemented: checksum-verified source PNG sequences, frame-addressed camera/timeline, silent fully decoded HD media, JSON interchange, receiving-engine narration inputs and standalone composition candidates, evidence-derived sweep/discovery/hypothesis briefs. J6 local gate: 240 non-browser tests on pure fallback; two real 192-frame HD videos verified; five plans passed isolated receiver validator; two Remotion entry syntax checks passed. Native sibling rendering unverified; no receiver repository changes. See [Campaign J](campaign-j.md). Exact-head full CI required before merge. K not started.
+
+J6 native re-verification: 240/240 with freshly rebuilt native extension, identical final briefs, pure wheel and installed cinema/brief CLI smoke successful. No mandatory previous CI gate removed.
