@@ -72,3 +72,32 @@ FFmpeg export requires `ffmpeg` on PATH. The browser test requires working local
 Verified implementation: [CI matrix](https://github.com/SaridakisStamatisChristos/Aetherlife/actions/runs/46987045886) and [actual Chromium screenshot/timing artifact](https://github.com/SaridakisStamatisChristos/Aetherlife/actions/runs/46987045886/artifacts/15663670898). Release authorization and exact-head verification are tracked in [PR #1](https://github.com/SaridakisStamatisChristos/Aetherlife/pull/1).
 
 Campaign G: [merged PR #2](https://github.com/SaridakisStamatisChristos/Aetherlife/pull/2), [final CI matrix](https://github.com/SaridakisStamatisChristos/Aetherlife/actions/runs/46993329153).
+
+## Campaign I — accelerated computing (v1.3.0rc1)
+
+Ordinary installation requires no compiler or GPU. Life automatically selects the installed C++ extension, otherwise its exact vectorized NumPy stencil. The original implementation remains selectable as `--backend numpy`. The C++ extension uses SSE2 on x86-64 and a scalar tail/fallback. Native build is opt-in; use a C++ compiler and setuptools. Linux/macOS shell:
+
+```sh
+AETHERLIFE_BUILD_NATIVE=1 python -m pip install --no-deps .
+aetherlife hardware
+aetherlife run --preset life-highlife --steps 1000 --backend native --out runs/native-life
+```
+
+Windows PowerShell (with MSVC C++ build tools installed):
+
+```powershell
+$env:AETHERLIFE_BUILD_NATIVE = '1'
+python -m pip install --no-deps .
+Remove-Item Env:AETHERLIFE_BUILD_NATIVE
+aetherlife hardware
+```
+
+Use the project's virtual environment Python. Optional `python -m pip install '.[jit]'` enables `--backend numba` (Life) and `--boids-backend numba` (boids). CUDA Life is experimental and opt-in: install a CuPy distribution matching your NVIDIA driver/toolkit, check `aetherlife hardware`, then use `--backend cuda`. No CUDA dependencies are required for normal installs; explicit unavailable backends report errors. There is no implicit GPU selection. CUDA uses an integer stencil with host transfers each tick; performance and hardware execution are not claimed without evidence. The boid JIT path remains opt-in; the NumPy default and original floating-point model semantics are preserved.
+
+```sh
+aetherlife sweep --preset scarcity-evolution --vary resource.regrowth=0.01,0.03 --seeds 1,2,3,4 --steps 100 --workers 2 --out runs/parallel-sweep
+aetherlife discover --plan examples/plans/discovery.json --workers 0 --out runs/parallel-discovery
+aetherlife hypotheses --plan examples/plans/hypotheses.json --workers 4 --out runs/parallel-hypotheses
+```
+
+`--workers 1` is the serial default; `0` detects up to four workers; explicit values 1–8 are accepted. Independent replicate seeds and stable result ordering are unchanged. Parallel sweeps finish the current bounded wave before cancellation; serial cancellation still occurs at tick boundaries. Search decisions are serial; only independent replicates are parallelized. See [Campaign I](docs/campaign-i.md) for precise contracts, measured speed, and verification limits.

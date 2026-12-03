@@ -19,6 +19,7 @@ from . import __version__
 from .core import ECOLOGY_MODELS, canonical, config, digest, integer, number, preset
 from .models import initialize, metrics, step
 from .storage import atomic, checkpoint, csv_write, hash_array, json_write, png
+from .parallel import Batch, worker_count
 
 SCHEMA = 1
 MAX_WORK = 120_000_000  # conservative serial cell/agent-tick budget proxy
@@ -128,6 +129,12 @@ def evaluate(model, c, seed, steps):
                                  extra=s.extra, tick=s.tick, rng={k:v.bit_generator.state for k,v in s.rng.items()},
                                  config=s.cfg, seed=seed, model=model))
     return d, s
+
+
+def _evaluate_job(job):
+    model,c,seed,steps,keep=job
+    d,s=evaluate(model,c,seed,steps)
+    return d,s if keep else None
 
 
 @dataclass(frozen=True)
@@ -269,42 +276,45 @@ def _archive_png(archive):
     b=io.BytesIO();im.save(b,format='PNG');return b.getvalue()
 
 
-def discover(plan, out):
+def discover(plan, out, workers=1):
+    workers=worker_count(workers)
     spec=_search_spec(plan)
     model,base,train,holdout,steps,budget,seed,bins,k,top,methods,keys,choices,genomes,configs=spec
     out,m=_manifest(out,'discovery',plan); candidates=[]; replicates=[]; elites=[]; summary={}; held=[]
-    m.update(training_evaluations=0,holdout_evaluations=0)
+    m.update(training_evaluations=0,holdout_evaluations=0,workers=workers)
     try:
-        for method in methods:
-            # Equal search RNG initial state, distinct from all model streams.
-            rng=np.random.Generator(np.random.PCG64(np.random.SeedSequence([seed, 0x4841])))
-            unseen=set(genomes); history=[]; archive=Archive(bins)
-            for i in range(budget):
-                g,parent=_pick(method,history,archive,unseen,choices,rng,k);unseen.remove(g);c=configs[g]; rows=[]
-                for s in train:
-                    d,_=evaluate(model,c,s,steps);rows.append(d)
-                    replicates.append(dict(method=method,phase='train',candidate=i,seed=s,**d));m['training_evaluations']+=1
-                desc=tuple(_mean(rows,key) for key in DESCRIPTORS); quality=_mean(rows,'quality')
-                candidate=Candidate(i,g,desc,quality); novelty=novelty_score(desc,[x.descriptor for x in history],k)
-                replaced=archive.offer(candidate); history.append(candidate)
-                candidates.append(dict(method=method,candidate=i,parent=parent,genome=list(g),config=c,config_hash=digest(c),descriptor=list(desc),quality=quality,novelty_at_insert=novelty,cell=list(archive.cell(desc)),archive_updated=replaced,**archive.summary()))
-            ranking=sorted(archive.cells.values(),key=lambda x:(-x.quality,x.index))
-            # Held-out budget is equal even if fewer cells are occupied: fill with best
-            # remaining distinct candidates, explicitly marking nonelite selections.
-            ids={x.index for x in ranking}; selected=(ranking+sorted((x for x in history if x.index not in ids),key=lambda x:(-x.quality,x.index)))[:top]
-            for cell,candidate in sorted(archive.cells.items()):
-                elites.append(dict(method=method,cell=list(cell),candidate=candidate.index,quality=candidate.quality,descriptor=list(candidate.descriptor)))
-            for rank,candidate in enumerate(selected):
-                rows=[]
-                for j,s in enumerate(holdout):
-                    d,state=evaluate(model,configs[candidate.genome],s,steps);rows.append(d)
-                    replicates.append(dict(method=method,phase='holdout',candidate=candidate.index,seed=s,**d));m['holdout_evaluations']+=1
-                    if rank==0 and j==0:
-                        atomic(out/f'{method}-heldout.npz',checkpoint(state));atomic(out/f'{method}-heldout.png',png(state))
-                held.append(dict(method=method,candidate=candidate.index,rank=rank,elite=candidate.index in ids,train_quality=candidate.quality,holdout_quality=_mean(rows,'quality'),holdout_descriptor=[_mean(rows,key) for key in DESCRIPTORS]))
-            summary[method]={**archive.summary(),'holdout_mean_quality':statistics.mean(r['holdout_quality'] for r in held if r['method']==method)}
-            atomic(out/f'{method}-archive.png',_archive_png(archive))
-        m['status']='complete'
+        with Batch(workers) as batch:
+            for method in methods:
+                # Equal search RNG initial state, distinct from all model streams.
+                rng=np.random.Generator(np.random.PCG64(np.random.SeedSequence([seed, 0x4841])))
+                unseen=set(genomes); history=[]; archive=Archive(bins)
+                for i in range(budget):
+                    g,parent=_pick(method,history,archive,unseen,choices,rng,k);unseen.remove(g);c=configs[g]; rows=[]
+                    for s,(d,_) in zip(train,batch.ordered(_evaluate_job,[(model,c,s,steps,False) for s in train])):
+                        rows.append(d)
+                        replicates.append(dict(method=method,phase='train',candidate=i,seed=s,**d));m['training_evaluations']+=1
+                    desc=tuple(_mean(rows,key) for key in DESCRIPTORS); quality=_mean(rows,'quality')
+                    candidate=Candidate(i,g,desc,quality); novelty=novelty_score(desc,[x.descriptor for x in history],k)
+                    replaced=archive.offer(candidate); history.append(candidate)
+                    candidates.append(dict(method=method,candidate=i,parent=parent,genome=list(g),config=c,config_hash=digest(c),descriptor=list(desc),quality=quality,novelty_at_insert=novelty,cell=list(archive.cell(desc)),archive_updated=replaced,**archive.summary()))
+                ranking=sorted(archive.cells.values(),key=lambda x:(-x.quality,x.index))
+                # Held-out budget is equal even if fewer cells are occupied: fill with best
+                # remaining distinct candidates, explicitly marking nonelite selections.
+                ids={x.index for x in ranking}; selected=(ranking+sorted((x for x in history if x.index not in ids),key=lambda x:(-x.quality,x.index)))[:top]
+                for cell,candidate in sorted(archive.cells.items()):
+                    elites.append(dict(method=method,cell=list(cell),candidate=candidate.index,quality=candidate.quality,descriptor=list(candidate.descriptor)))
+                for rank,candidate in enumerate(selected):
+                    rows=[]
+                    jobs=[(model,configs[candidate.genome],s,steps,rank==0 and j==0) for j,s in enumerate(holdout)]
+                    for j,(s,(d,state)) in enumerate(zip(holdout,batch.ordered(_evaluate_job,jobs))):
+                        rows.append(d)
+                        replicates.append(dict(method=method,phase='holdout',candidate=candidate.index,seed=s,**d));m['holdout_evaluations']+=1
+                        if rank==0 and j==0:
+                            atomic(out/f'{method}-heldout.npz',checkpoint(state));atomic(out/f'{method}-heldout.png',png(state))
+                    held.append(dict(method=method,candidate=candidate.index,rank=rank,elite=candidate.index in ids,train_quality=candidate.quality,holdout_quality=_mean(rows,'quality'),holdout_descriptor=[_mean(rows,key) for key in DESCRIPTORS]))
+                summary[method]={**archive.summary(),'holdout_mean_quality':statistics.mean(r['holdout_quality'] for r in held if r['method']==method)}
+                atomic(out/f'{method}-archive.png',_archive_png(archive))
+            m['status']='complete'
     except BaseException as e:
         m.update(status='failed',failure=str(e));raise
     finally:
@@ -379,27 +389,29 @@ def _hypothesis_spec(plan):
     return model,seeds,steps,bootstrap_seed,draws,alpha,specs
 
 
-def hypotheses(plan,out):
+def hypotheses(plan,out,workers=1):
+    workers=worker_count(workers)
     model,seeds,steps,bootstrap_seed,draws,alpha,specs=_hypothesis_spec(plan)
-    out,m=_manifest(out,'hypotheses',plan);rows=[];results=[];m['evaluations']=0
+    out,m=_manifest(out,'hypotheses',plan);rows=[];results=[];m.update(evaluations=0,workers=workers)
     try:
-        for i,(name,kind,metric,alt,c,t) in enumerate(specs):
-            groups=[]
-            for label,cfg in [('control',c),('treatment',t)]:
-                vals=[]
-                for seed in seeds:
-                    d,_=evaluate(model,cfg,seed,steps);vals.append(d.get(metric));rows.append(dict(name=name,kind=kind,condition=label,seed=seed,config_hash=digest(cfg),**d));m['evaluations']+=1
-                groups.append(vals)
-            item=dict(name=name,kind=kind,metric=metric,control=c,treatment=t,alternative=alt)
-            if any(v is None for g in groups for v in g):
-                item.update(status='undefined',reason='metric absent in at least one matched replicate; no deletion or imputation',p_exact=None)
-            else:
-                item.update(status='tested',**paired_statistics(*groups,alt,(bootstrap_seed+i)%(2**64),draws))
-            results.append(item)
-        # Undefined hypotheses conservatively count as p=1 in the declared family.
-        adjusted=holm([r['p_exact'] if r['p_exact'] is not None else 1. for r in results])
-        for r,p in zip(results,adjusted):r.update(p_holm=p if r['status']=='tested' else None,reject_null=r['status']=='tested' and p<=alpha)
-        m.update(status='complete',alpha=alpha,declared_tests=len(specs))
+        with Batch(workers) as batch:
+            for i,(name,kind,metric,alt,c,t) in enumerate(specs):
+                groups=[]
+                for label,cfg in [('control',c),('treatment',t)]:
+                    vals=[]
+                    for seed,(d,_) in zip(seeds,batch.ordered(_evaluate_job,[(model,cfg,seed,steps,False) for seed in seeds])):
+                        vals.append(d.get(metric));rows.append(dict(name=name,kind=kind,condition=label,seed=seed,config_hash=digest(cfg),**d));m['evaluations']+=1
+                    groups.append(vals)
+                item=dict(name=name,kind=kind,metric=metric,control=c,treatment=t,alternative=alt)
+                if any(v is None for g in groups for v in g):
+                    item.update(status='undefined',reason='metric absent in at least one matched replicate; no deletion or imputation',p_exact=None)
+                else:
+                    item.update(status='tested',**paired_statistics(*groups,alt,(bootstrap_seed+i)%(2**64),draws))
+                results.append(item)
+            # Undefined hypotheses conservatively count as p=1 in the declared family.
+            adjusted=holm([r['p_exact'] if r['p_exact'] is not None else 1. for r in results])
+            for r,p in zip(results,adjusted):r.update(p_holm=p if r['status']=='tested' else None,reject_null=r['status']=='tested' and p<=alpha)
+            m.update(status='complete',alpha=alpha,declared_tests=len(specs))
     except BaseException as e:
         m.update(status='failed',failure=str(e));raise
     finally:

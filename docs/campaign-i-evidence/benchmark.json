@@ -1,0 +1,530 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "python": "3.13.5",
+  "numpy": "2.3.5",
+  "hardware": {
+    "cpu": "x86_64",
+    "logical_cpus": 5,
+    "auto_workers": 4,
+    "native": true,
+    "sse2": true,
+    "auto_backend": "native",
+    "numba_installed": true,
+    "cuda_devices": 0,
+    "cuda_status": "CuPy not installed"
+  },
+  "simulation": [
+    {
+      "model": "life",
+      "config": {
+        "width": 256,
+        "height": 256
+      },
+      "backend": "numpy",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "ticks_per_trial": 100,
+      "seconds": [
+        0.10362822100000812,
+        0.10329720199990788,
+        0.10068867699999373,
+        0.10485723300007521,
+        0.10918035499992129
+      ],
+      "ticks_per_second": 964.9880991394435,
+      "speedup": 1.0,
+      "first_step_seconds": 0.0020240800000692616,
+      "checkpoint_hashes": [
+        "70734fbbf0e60fc4b8700afaf2cbae18788347ef0b2510de8a8040a1a1c3864f",
+        "2282664f07bb46baa86e899c132c41337f39c55dc9a8f16636d6051f9b4529d9",
+        "d0bc05c6623cc66df6ac9a5f9a1c28143741111e1ebe6ab725f45ae97d8f6132",
+        "5847e633b51cd2061f008aef06ec9b183f9307a2ab4ede3bd3ffb4eee01de89b",
+        "ae83ba7221012e80b416018c7374814e84ec0127a2d02e4a2b3d20b257bed838"
+      ]
+    },
+    {
+      "model": "life",
+      "config": {
+        "width": 256,
+        "height": 256
+      },
+      "backend": "vectorized",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "ticks_per_trial": 100,
+      "seconds": [
+        0.032364083999937066,
+        0.03231105499992282,
+        0.032219994999991286,
+        0.032577543999991576,
+        0.032088728999951854
+      ],
+      "ticks_per_second": 3094.9159660753535,
+      "speedup": 3.207206357089104,
+      "first_step_seconds": 0.0009534560000474812,
+      "checkpoint_hashes": [
+        "70734fbbf0e60fc4b8700afaf2cbae18788347ef0b2510de8a8040a1a1c3864f",
+        "2282664f07bb46baa86e899c132c41337f39c55dc9a8f16636d6051f9b4529d9",
+        "d0bc05c6623cc66df6ac9a5f9a1c28143741111e1ebe6ab725f45ae97d8f6132",
+        "5847e633b51cd2061f008aef06ec9b183f9307a2ab4ede3bd3ffb4eee01de89b",
+        "ae83ba7221012e80b416018c7374814e84ec0127a2d02e4a2b3d20b257bed838"
+      ]
+    },
+    {
+      "model": "life",
+      "config": {
+        "width": 256,
+        "height": 256
+      },
+      "backend": "scalar",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "ticks_per_trial": 100,
+      "seconds": [
+        0.03564298400010557,
+        0.03550830300002872,
+        0.0349474109999619,
+        0.035716701999945144,
+        0.036239181000041754
+      ],
+      "ticks_per_second": 2805.601236970053,
+      "speedup": 2.907394650226288,
+      "first_step_seconds": 0.0005380769999874246,
+      "checkpoint_hashes": [
+        "70734fbbf0e60fc4b8700afaf2cbae18788347ef0b2510de8a8040a1a1c3864f",
+        "2282664f07bb46baa86e899c132c41337f39c55dc9a8f16636d6051f9b4529d9",
+        "d0bc05c6623cc66df6ac9a5f9a1c28143741111e1ebe6ab725f45ae97d8f6132",
+        "5847e633b51cd2061f008aef06ec9b183f9307a2ab4ede3bd3ffb4eee01de89b",
+        "ae83ba7221012e80b416018c7374814e84ec0127a2d02e4a2b3d20b257bed838"
+      ]
+    },
+    {
+      "model": "life",
+      "config": {
+        "width": 256,
+        "height": 256
+      },
+      "backend": "native",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "ticks_per_trial": 100,
+      "seconds": [
+        0.018413020000025426,
+        0.018817087000002175,
+        0.017477608000035616,
+        0.01794578500005173,
+        0.018031545999974696
+      ],
+      "ticks_per_second": 5545.836169574163,
+      "speedup": 5.747051362104699,
+      "first_step_seconds": 0.00021486200000708777,
+      "checkpoint_hashes": [
+        "70734fbbf0e60fc4b8700afaf2cbae18788347ef0b2510de8a8040a1a1c3864f",
+        "2282664f07bb46baa86e899c132c41337f39c55dc9a8f16636d6051f9b4529d9",
+        "d0bc05c6623cc66df6ac9a5f9a1c28143741111e1ebe6ab725f45ae97d8f6132",
+        "5847e633b51cd2061f008aef06ec9b183f9307a2ab4ede3bd3ffb4eee01de89b",
+        "ae83ba7221012e80b416018c7374814e84ec0127a2d02e4a2b3d20b257bed838"
+      ]
+    },
+    {
+      "model": "life",
+      "config": {
+        "width": 256,
+        "height": 256
+      },
+      "backend": "numba",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "ticks_per_trial": 100,
+      "seconds": [
+        0.017849213999966196,
+        0.018059858000015083,
+        0.017627990000050886,
+        0.017418928999973105,
+        0.017523183000093923
+      ],
+      "ticks_per_second": 5672.796501456566,
+      "speedup": 5.878618095410139,
+      "first_step_seconds": 0.8948579309999332,
+      "checkpoint_hashes": [
+        "70734fbbf0e60fc4b8700afaf2cbae18788347ef0b2510de8a8040a1a1c3864f",
+        "2282664f07bb46baa86e899c132c41337f39c55dc9a8f16636d6051f9b4529d9",
+        "d0bc05c6623cc66df6ac9a5f9a1c28143741111e1ebe6ab725f45ae97d8f6132",
+        "5847e633b51cd2061f008aef06ec9b183f9307a2ab4ede3bd3ffb4eee01de89b",
+        "ae83ba7221012e80b416018c7374814e84ec0127a2d02e4a2b3d20b257bed838"
+      ]
+    },
+    {
+      "model": "life",
+      "config": {
+        "width": 1024,
+        "height": 1024
+      },
+      "backend": "numpy",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "ticks_per_trial": 40,
+      "seconds": [
+        0.6117998229999557,
+        0.603062915999999,
+        0.5972226930000488,
+        0.5885711259999198,
+        0.585792983000033
+      ],
+      "ticks_per_second": 66.97669138971705,
+      "speedup": 1.0,
+      "first_step_seconds": 0.03858917100001236,
+      "checkpoint_hashes": [
+        "e29bce4d822b0503197858346664dad4b5b44da083970b05a428b8190d6b4b2d",
+        "a5be787415b899f355bf397a8102bf00c67d62ea693cd3df16f2e41eaaf82a93",
+        "33d95d420cdc7a869b372087dec766f1337d1bfb340d5871af8095cefa4812c9",
+        "a48b8144117258819de47abdb731b4cb21400a664f03d9be89842454b1f2bec8",
+        "d3a19f4b106120a14026a7555e769c18e478a942c44a74d800bfb6a441878cc1"
+      ]
+    },
+    {
+      "model": "life",
+      "config": {
+        "width": 1024,
+        "height": 1024
+      },
+      "backend": "vectorized",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "ticks_per_trial": 40,
+      "seconds": [
+        0.15000165999992987,
+        0.14993118799998228,
+        0.17971205300000292,
+        0.1595825499999819,
+        0.1910185140000067
+      ],
+      "ticks_per_second": 250.6539718785327,
+      "speedup": 3.7424060024113954,
+      "first_step_seconds": 0.0039691529999572595,
+      "checkpoint_hashes": [
+        "e29bce4d822b0503197858346664dad4b5b44da083970b05a428b8190d6b4b2d",
+        "a5be787415b899f355bf397a8102bf00c67d62ea693cd3df16f2e41eaaf82a93",
+        "33d95d420cdc7a869b372087dec766f1337d1bfb340d5871af8095cefa4812c9",
+        "a48b8144117258819de47abdb731b4cb21400a664f03d9be89842454b1f2bec8",
+        "d3a19f4b106120a14026a7555e769c18e478a942c44a74d800bfb6a441878cc1"
+      ]
+    },
+    {
+      "model": "life",
+      "config": {
+        "width": 1024,
+        "height": 1024
+      },
+      "backend": "scalar",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "ticks_per_trial": 40,
+      "seconds": [
+        0.23134113500009335,
+        0.2062795220000453,
+        0.20927828699996098,
+        0.20261653800002932,
+        0.2034786909999866
+      ],
+      "ticks_per_second": 193.9116380150969,
+      "speedup": 2.8952107664856706,
+      "first_step_seconds": 0.006187357000044358,
+      "checkpoint_hashes": [
+        "e29bce4d822b0503197858346664dad4b5b44da083970b05a428b8190d6b4b2d",
+        "a5be787415b899f355bf397a8102bf00c67d62ea693cd3df16f2e41eaaf82a93",
+        "33d95d420cdc7a869b372087dec766f1337d1bfb340d5871af8095cefa4812c9",
+        "a48b8144117258819de47abdb731b4cb21400a664f03d9be89842454b1f2bec8",
+        "d3a19f4b106120a14026a7555e769c18e478a942c44a74d800bfb6a441878cc1"
+      ]
+    },
+    {
+      "model": "life",
+      "config": {
+        "width": 1024,
+        "height": 1024
+      },
+      "backend": "native",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "ticks_per_trial": 40,
+      "seconds": [
+        0.07689489200004118,
+        0.07590825500005849,
+        0.07670466600006876,
+        0.07606982799995876,
+        0.07697641499999008
+      ],
+      "ticks_per_second": 521.4806619451826,
+      "speedup": 7.786002131858752,
+      "first_step_seconds": 0.0021573390000639847,
+      "checkpoint_hashes": [
+        "e29bce4d822b0503197858346664dad4b5b44da083970b05a428b8190d6b4b2d",
+        "a5be787415b899f355bf397a8102bf00c67d62ea693cd3df16f2e41eaaf82a93",
+        "33d95d420cdc7a869b372087dec766f1337d1bfb340d5871af8095cefa4812c9",
+        "a48b8144117258819de47abdb731b4cb21400a664f03d9be89842454b1f2bec8",
+        "d3a19f4b106120a14026a7555e769c18e478a942c44a74d800bfb6a441878cc1"
+      ]
+    },
+    {
+      "model": "life",
+      "config": {
+        "width": 1024,
+        "height": 1024
+      },
+      "backend": "numba",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "ticks_per_trial": 40,
+      "seconds": [
+        0.07508323999991262,
+        0.07505308400004651,
+        0.07351197900004536,
+        0.07554223000011007,
+        0.07316182300007767
+      ],
+      "ticks_per_second": 532.9561141015233,
+      "speedup": 7.957337142863827,
+      "first_step_seconds": 0.001977923000026749,
+      "checkpoint_hashes": [
+        "e29bce4d822b0503197858346664dad4b5b44da083970b05a428b8190d6b4b2d",
+        "a5be787415b899f355bf397a8102bf00c67d62ea693cd3df16f2e41eaaf82a93",
+        "33d95d420cdc7a869b372087dec766f1337d1bfb340d5871af8095cefa4812c9",
+        "a48b8144117258819de47abdb731b4cb21400a664f03d9be89842454b1f2bec8",
+        "d3a19f4b106120a14026a7555e769c18e478a942c44a74d800bfb6a441878cc1"
+      ]
+    },
+    {
+      "model": "boids",
+      "config": {
+        "boid_count": 1024
+      },
+      "backend": "numpy",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "ticks_per_trial": 10,
+      "seconds": [
+        1.7889503540000078,
+        1.803766032999988,
+        1.7941317629999958,
+        1.8600690450000457,
+        1.7760803610001403
+      ],
+      "ticks_per_second": 5.573726638270338,
+      "speedup": 1.0,
+      "first_step_seconds": 0.1760143029999881,
+      "checkpoint_hashes": [
+        "1211501bc5eda43a1ed592a0e98d1cbd57611415d5cb3325e7454ac12038c792",
+        "d5676d1d93d0c2a56b65f434377c9d93ec1a31a9016a4517d9d81e29a8535814",
+        "6a3e62bfeaa48972749a16f283b05af4989e5ffda2517dcf2fd807ac818694be",
+        "4642cfeae320f37cf4642d07e5439fa16fdbeff7633f64c6ec73625f3156ee1d",
+        "3e9f645e261e243dcb3a5442e2f62329e3214e35c7fb16396430ce7517ef16e5"
+      ]
+    },
+    {
+      "model": "boids",
+      "config": {
+        "boid_count": 1024
+      },
+      "backend": "numba",
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "ticks_per_trial": 10,
+      "seconds": [
+        0.16449297399981333,
+        0.17434502000014618,
+        0.16089193099992372,
+        0.16762339500019152,
+        0.1608432109999285
+      ],
+      "ticks_per_second": 60.79287009554188,
+      "speedup": 10.907041920234427,
+      "first_step_seconds": 0.3507680300001539,
+      "checkpoint_hashes": [
+        "1211501bc5eda43a1ed592a0e98d1cbd57611415d5cb3325e7454ac12038c792",
+        "d5676d1d93d0c2a56b65f434377c9d93ec1a31a9016a4517d9d81e29a8535814",
+        "6a3e62bfeaa48972749a16f283b05af4989e5ffda2517dcf2fd807ac818694be",
+        "4642cfeae320f37cf4642d07e5439fa16fdbeff7633f64c6ec73625f3156ee1d",
+        "3e9f645e261e243dcb3a5442e2f62329e3214e35c7fb16396430ce7517ef16e5"
+      ]
+    }
+  ],
+  "parallel_config": {
+    "width": 64,
+    "height": 64,
+    "boundary": "torus",
+    "population": 300,
+    "predators": 30,
+    "cap": 800,
+    "regrowth": 0.03,
+    "rmax": 1.0,
+    "intake": 0.25,
+    "metabolism": 0.07,
+    "move_cost": 0.025,
+    "lifespan": 400,
+    "offspring_energy": 1.0,
+    "overhead": 0.1,
+    "efficiency": 0.7,
+    "mutation_p": 0.1,
+    "mutation_sigma": 0.08,
+    "lineage_limit": 200000,
+    "resource_contrast": 0.8,
+    "mating": "sexual",
+    "encoding": "fixed8"
+  },
+  "parallel_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "parallel_ticks": 100,
+  "parallel": [
+    {
+      "workers": 1,
+      "seconds": [
+        0.660689394999963,
+        0.6554482219999045,
+        0.6256461840000611
+      ],
+      "median_seconds": 0.6554482219999045,
+      "speedup": 1.0,
+      "warm_seconds": [
+        0.7135376490000453,
+        0.6946735629999239,
+        0.6840800779998517
+      ],
+      "warm_median_seconds": 0.6946735629999239,
+      "warm_speedup": 1.0,
+      "state_hashes": [
+        "85ec9dc015ff481342c64aa8a2474e9c842f89fd793f6a27240840bcee0acaef",
+        "1d29844fe2547bc50a3fdfe934be34bdf7335d9efb10dc843d3f3cace6ce2d59",
+        "0336f02638efc85c67ebeb403cefe64adb44c51d704b45f94be134871ef5dd09",
+        "245259595351ca9afda7a8ef0746b99883475924f2867dbfacdb3cc4c9753da2",
+        "09a02a293707cf3988300a62f06a3f601d7c7a1cf29e094feed04e962d1bc001",
+        "28ecb9a674bcfea6b6484be6ce68845169c457882fc153f1d4918bbcb41a921d",
+        "e8d6df07b3c8d7f28656eb4af8938ff7af1951031efe8bbd66e88ec0cb7e045e",
+        "fcd314393ad0ef627087835b365f0d752c7a05ad30da99b0c519caab4816a41a"
+      ]
+    },
+    {
+      "workers": 2,
+      "seconds": [
+        1.8618840860001455,
+        1.2842196490000788,
+        1.284701393999967
+      ],
+      "median_seconds": 1.284701393999967,
+      "speedup": 0.5101949955539017,
+      "warm_seconds": [
+        0.34233541100002185,
+        0.3563248799998746,
+        0.3300400919999902
+      ],
+      "warm_median_seconds": 0.34233541100002185,
+      "warm_speedup": 2.0292191245149325,
+      "state_hashes": [
+        "85ec9dc015ff481342c64aa8a2474e9c842f89fd793f6a27240840bcee0acaef",
+        "1d29844fe2547bc50a3fdfe934be34bdf7335d9efb10dc843d3f3cace6ce2d59",
+        "0336f02638efc85c67ebeb403cefe64adb44c51d704b45f94be134871ef5dd09",
+        "245259595351ca9afda7a8ef0746b99883475924f2867dbfacdb3cc4c9753da2",
+        "09a02a293707cf3988300a62f06a3f601d7c7a1cf29e094feed04e962d1bc001",
+        "28ecb9a674bcfea6b6484be6ce68845169c457882fc153f1d4918bbcb41a921d",
+        "e8d6df07b3c8d7f28656eb4af8938ff7af1951031efe8bbd66e88ec0cb7e045e",
+        "fcd314393ad0ef627087835b365f0d752c7a05ad30da99b0c519caab4816a41a"
+      ]
+    },
+    {
+      "workers": 4,
+      "seconds": [
+        1.4707802230000198,
+        1.2613623930001268,
+        1.210091723000005
+      ],
+      "median_seconds": 1.2613623930001268,
+      "speedup": 0.5196351386701273,
+      "warm_seconds": [
+        0.17652559899988773,
+        0.16999326900008782,
+        0.1667976640001143
+      ],
+      "warm_median_seconds": 0.16999326900008782,
+      "warm_speedup": 4.086476876914256,
+      "state_hashes": [
+        "85ec9dc015ff481342c64aa8a2474e9c842f89fd793f6a27240840bcee0acaef",
+        "1d29844fe2547bc50a3fdfe934be34bdf7335d9efb10dc843d3f3cace6ce2d59",
+        "0336f02638efc85c67ebeb403cefe64adb44c51d704b45f94be134871ef5dd09",
+        "245259595351ca9afda7a8ef0746b99883475924f2867dbfacdb3cc4c9753da2",
+        "09a02a293707cf3988300a62f06a3f601d7c7a1cf29e094feed04e962d1bc001",
+        "28ecb9a674bcfea6b6484be6ce68845169c457882fc153f1d4918bbcb41a921d",
+        "e8d6df07b3c8d7f28656eb4af8938ff7af1951031efe8bbd66e88ec0cb7e045e",
+        "fcd314393ad0ef627087835b365f0d752c7a05ad30da99b0c519caab4816a41a"
+      ]
+    }
+  ]
+}

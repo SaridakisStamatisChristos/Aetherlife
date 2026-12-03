@@ -22,3 +22,9 @@ Campaign G final repaired exact-head run [46993329153](https://github.com/Sarida
 H1–H4 implemented and local scientific suite executed: novelty search/MAP-Elites/random control, held-out seeds, ecological niche metrics, paired hypotheses and ablations, versioned bounded CLI plans and evidence archives. H5 local verification and exact-head remote CI are separately tracked. See [Campaign H](campaign-h.md). Campaigns I–K remain unstarted. No automatic merge.
 
 H5 local gate: 155/155 non-browser tests, 316 scientific simulations repeated byte-identically across 19 non-manifest artifacts, independent CSV audit and packaged CLI smoke passed. Exact-head full CI pending; no browser test waived.
+
+H final exact-head CI [46998549956](https://github.com/SaridakisStamatisChristos/Aetherlife/actions/runs/46998549956) passed all six jobs; PR #3 merged, main `791a934daffc50690694e94495dd4454d8483f67`.
+
+## Successor campaign I — v1.3.0rc1
+
+I1–I6 implemented and locally verified for CPU: profiled C++/SSE2/NumPy/Numba paths, exact Life differential, optional boid JIT, bounded spawn-based parallel research/sweeps, 632-simulation audit and actual benchmarks. I4 optional CUDA implementation present; real device execution unverified (no GPU/CuPy). I7 local gate 190/190 non-browser tests; remote full CI required. See [Campaign I](campaign-i.md). J–K not started. No automatic merge.

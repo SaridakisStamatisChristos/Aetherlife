@@ -178,9 +178,17 @@ def run(s,steps,out,stride=0,cancel=None,style='clean'):
     integer(steps,0,10000-s.tick);integer(stride,0,10000)
     if style not in ('clean','documentary'):raise ValueError('unknown render style')
     if stride and steps//stride>500: raise ValueError('maximum 500 recorded frames')
+    backend={}
+    if s.model=='life':
+        from .acceleration import resolve,backend_details
+        backend['life_backend']=resolve();backend['backend_details']=backend_details(backend['life_backend'])
+    elif s.model=='boids':
+        from .acceleration import resolve_boids,backend_details
+        backend['boids_backend']=resolve_boids();backend['backend_details']=backend_details(backend['boids_backend'])
     out=Path(out);out.mkdir(parents=True,exist_ok=False); start=s.tick
     from importlib.metadata import version
     manifest=dict(schema=SCHEMA,model_version=1,dependencies={k:version(k) for k in ('numpy','Pillow','fastapi','uvicorn','websockets')},version=__version__,model=s.model,seed=s.seed,config_hash=digest(s.cfg),rng='PCG64',numpy=np.__version__,python=platform.python_version(),platform=platform.platform(),start=utc(),initial_tick=start,requested_steps=steps,status='running',record_stride=stride,render_style=style)
+    manifest.update(backend)
     json_write(out/'config.json',s.cfg);json_write(out/'manifest.json',manifest);rows=[metrics(s)]; failure=None; frame_bytes=0
     def record():
         nonlocal frame_bytes
