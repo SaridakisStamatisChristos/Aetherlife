@@ -13,7 +13,7 @@ Initial remote run: https://github.com/SaridakisStamatisChristos/Aetherlife/acti
 
 ## Successor campaign G — v1.1.0rc1
 
-PR #1 merged after exact-head six-job verification, main `7158fd94d51717591ea1f0e5625e68041034e981`. New branch `feature/campaign-g` is isolated. G1–G7 implemented and locally verified; G8 integration, G9 legacy regression and G10 experiments verified locally (102 non-browser tests, 20 matched legacy trajectories, 66 complete nested manifests). First complete CI run passed; palette repair requires exact-head re-verification. See [Campaign G](campaign-g.md) for precise contracts, decisions, limitations and evidence. H–K not started.
+PR #1 merged after exact-head six-job verification, main `7158fd94d51717591ea1f0e5625e68041034e981`. New branch `feature/campaign-g` is isolated. G1–G7 implemented and locally verified; G8 integration, G9 legacy regression and G10 experiments verified locally (102 non-browser tests, 20 matched legacy trajectories, 66 complete nested manifests). First complete CI run passed; palette repair requires exact-head re-verification. See [Campaign G](campaign-g.md) for precise contracts, decisions, limitations and evidence. H–K successor below.
 
 Campaign G final repaired exact-head run [46993329153](https://github.com/SaridakisStamatisChristos/Aetherlife/actions/runs/46993329153) passed all six required jobs; PR #2 merged into main `37b9718c44796b831c9c6ba4734fe338ceaac6e7`.
 
@@ -27,12 +27,16 @@ H final exact-head CI [46998549956](https://github.com/SaridakisStamatisChristos
 
 ## Successor campaign I — v1.3.0rc1
 
-I1–I6 implemented and locally verified for CPU: profiled C++/SSE2/NumPy/Numba paths, exact Life differential, optional boid JIT, bounded spawn-based parallel research/sweeps, 632-simulation audit and actual benchmarks. I4 optional CUDA implementation present; real device execution unverified (no GPU/CuPy). I7 local gate 190/190 non-browser tests; remote full CI required. See [Campaign I](campaign-i.md). J–K not started. No automatic merge.
+I1–I6 implemented and locally verified for CPU: profiled C++/SSE2/NumPy/Numba paths, exact Life differential, optional boid JIT, bounded spawn-based parallel research/sweeps, 632-simulation audit and actual benchmarks. I4 optional CUDA implementation present; real device execution unverified (no GPU/CuPy). I7 local gate 190/190 non-browser tests; remote full CI required. See [Campaign I](campaign-i.md). J–K successor below. No automatic merge.
 
 Campaign I exact-head CI [47047553445](https://github.com/SaridakisStamatisChristos/Aetherlife/actions/runs/47047553445) passed all six jobs; PR #4 merged into main `de6ccc1d93a3deef45e0e6b3ad9b738a70c0d11f`. GPU execution remains unverified.
 
 ## Successor campaign J — v1.4.0rc1
 
-J1–J5 implemented: checksum-verified source PNG sequences, frame-addressed camera/timeline, silent fully decoded HD media, JSON interchange, receiving-engine narration inputs and standalone composition candidates, evidence-derived sweep/discovery/hypothesis briefs. J6 local gate: 240 non-browser tests on pure fallback; two real 192-frame HD videos verified; five plans passed isolated receiver validator; two Remotion entry syntax checks passed. Native sibling rendering unverified; no receiver repository changes. See [Campaign J](campaign-j.md). Exact-head full CI required before merge. K not started.
+J1–J5 implemented: checksum-verified source PNG sequences, frame-addressed camera/timeline, silent fully decoded HD media, JSON interchange, receiving-engine narration inputs and standalone composition candidates, evidence-derived sweep/discovery/hypothesis briefs. J6 local gate: 240 non-browser tests on pure fallback; two real 192-frame HD videos verified; five plans passed isolated receiver validator; two Remotion entry syntax checks passed. Native sibling rendering unverified; no receiver repository changes. See [Campaign J](campaign-j.md). Exact-head full CI required before merge. K successor below.
 
 J6 native re-verification: 240/240 with freshly rebuilt native extension, identical final briefs, pure wheel and installed cinema/brief CLI smoke successful. No mandatory previous CI gate removed.
+
+## Campaign K
+
+Base merged J `167d26b016a73acd94c57b558d0166bf576650a0`. K1–K6 implemented: explicit bounded OEE diagnostics and literature comparison; longitudinal observer; first-born signature provenance and persistence; matched controls and paired/Holm tests; independent measurement replay; packaging and full CI gates. 281 local non-browser tests pass (41 new); 38,000 distinct simulation ticks and 38,000 uninterrupted audit ticks, 129 pilot payloads reproduced across serial/two-worker execution. 2,733 provenance records and 942 population samples verified. Exact-head full CI pending; no automatic merge. See [Campaign K](campaign-k.md). No open-ended evolution or new structural complexity claim.

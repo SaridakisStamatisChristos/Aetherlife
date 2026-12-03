@@ -1,6 +1,6 @@
 # AetherLife
 
-An offline-first artificial-life and computational ecology laboratory. **v1.4.0rc1 — Campaign J release candidate.** Campaigns A–I are merged; see the Campaign J PR for exact-head CI and merge status. Nine model IDs and fifteen built-in scenarios, interactive scientific canvas, deterministic CLI, portable checkpoints, reproducible matched-seed comparisons, optional acceleration and cinematic exports. No cloud services or LLM calls.
+An offline-first artificial-life and computational ecology laboratory. **v1.5.0rc1 — Campaign K release candidate.** Campaigns A–J are merged; see the Campaign K PR for exact-head CI and merge status. Nine model IDs and fifteen built-in scenarios, interactive scientific canvas, deterministic CLI, portable checkpoints, reproducible matched-seed comparisons, optional acceleration and cinematic exports. No cloud services or LLM calls.
 
 ## Start
 
@@ -51,7 +51,7 @@ aetherlife hypotheses --plan examples/plans/hypotheses.json --out runs/hypothese
 aetherlife niches --checkpoint runs/discovery/map-elites-heldout.npz
 ```
 
-[Research methodology, input limits and observed results](docs/campaign-h.md) · [Local scientific results](docs/campaign-h-evidence/summary.json). The research engine is CLI-first and uses no extra dependencies. It does not evolve executable code, prove biological adaptation, or guarantee a search method beats random search. Campaign K remains future research.
+[Research methodology, input limits and observed results](docs/campaign-h.md) · [Local scientific results](docs/campaign-h-evidence/summary.json). The research engine is CLI-first and uses no extra dependencies. It does not evolve executable code, prove biological adaptation, or guarantee a search method beats random search. Campaign K adds bounded longitudinal diagnostics; no open-ended evolution claim.
 
 ## Verify
 
@@ -119,3 +119,16 @@ aetherlife brief --experiment runs/sweep --metric alive --out runs/sweep-script
 Each cinema bundle contains lossless PNGs, a source-tick map, scene JSON, timeline, editorial SRT cues, narration text, AetherRendering narration-plan JSON, an AetherMotionStudio supplied-script file, and standalone Remotion/HyperFrames entry files (HyperFrames when video is requested). Existing receiver template registries do not natively ingest arbitrary AetherLife footage; use the standalone entry or external editing. The exported text plans are not timed speech; no TTS or external engine render is claimed. Briefs preserve actual negative/undefined research findings and cross-check descriptive quantities against matched replicate records.
 
 [Campaign J usage, contracts, adapters, evidence and limits](docs/campaign-j.md) · [Observed demo evidence](docs/campaign-j-evidence/report.json). Run `python -m examples.campaign_j_experiments runs/campaign-j --research runs/campaign-i` after generating Campaign I research artifacts. The standalone command also works without `--research` to make the two films and sweep brief.
+
+## Campaign K — longitudinal evolutionary research
+
+Measure persistent first-born genome signatures, population turnover, effective diversity, probe-response repertoire, lineage depth and extinction across matched-seed studies of up to 10,000 ticks. Bounded checkpoint roundtrips, parallel execution, paired sign-flip tests and Holm correction preserve the original simulation kernels. The five-locus architecture has a fixed complexity ceiling; the reports explicitly do not establish open-ended evolution.
+
+```sh
+aetherlife longitudinal --plan examples/plans/longitudinal.json --out runs/longitudinal --workers 2
+python -m examples.audit_longitudinal runs/longitudinal
+aetherlife longitudinal --plan examples/plans/longitudinal-extended.json --out runs/longitudinal-extended --workers 2
+python -m examples.audit_longitudinal runs/longitudinal-extended
+```
+
+[Campaign K methods, literature comparison and limitations](docs/campaign-k.md) · [Observed pilot and exploratory evidence](docs/campaign-k-evidence/). 22 distinct simulations, 38,000 ticks, plus independent uninterrupted replay. The first six-seed matched pilot produced no Holm-significant comparisons; all negative results are retained.

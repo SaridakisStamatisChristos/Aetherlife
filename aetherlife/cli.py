@@ -46,7 +46,7 @@ def main(argv=None):
             a.add_argument('--stride',type=int,default=0);a.add_argument('--style',choices=['clean','documentary'],default='clean')
         else:a.add_argument('--vary',required=True);a.add_argument('--seeds',default='1,2,3,4,5');a.add_argument('--workers',type=int,default=1)
     a=sub.add_parser('export');a.add_argument('--run',required=True);a.add_argument('--format',choices=['png','mp4'],default='png');a.add_argument('--fps',type=int,default=30)
-    for cmd in ('discover','hypotheses'):
+    for cmd in ('discover','hypotheses','longitudinal'):
         a=sub.add_parser(cmd);a.add_argument('--plan',required=True);a.add_argument('--out',required=True);a.add_argument('--workers',type=int,default=1)
     a=sub.add_parser('cinema');a.add_argument('--run',required=True);a.add_argument('--out',required=True);a.add_argument('--plan');a.add_argument('--format',choices=['landscape','portrait','preview']);a.add_argument('--fps',type=int);a.add_argument('--video',action='store_true')
     a=sub.add_parser('brief');a.add_argument('--experiment',required=True);a.add_argument('--out',required=True);a.add_argument('--metric')
@@ -75,6 +75,10 @@ def main(argv=None):
         elif args.command in ('discover','hypotheses'):
             from .research import discover,hypotheses,read_plan
             result=(discover if args.command=='discover' else hypotheses)(read_plan(args.plan),args.out,workers=args.workers)
+        elif args.command=='longitudinal':
+            from .longitudinal import longitudinal
+            from .research import read_plan
+            result=longitudinal(read_plan(args.plan),args.out,workers=args.workers)
         elif args.command=='cinema':
             from .cinema import produce,read_json
             if args.plan and (args.format is not None or args.fps is not None):raise ValueError('--format and --fps belong inside --plan when one is provided')
