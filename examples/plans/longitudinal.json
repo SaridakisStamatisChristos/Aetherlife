@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "preset": "evolution-islands",
+  "config": {"width": 24, "height": 24, "population": 48, "predators": 4, "cap": 96, "regrowth": 0.08, "mutation_p": 0.15, "mutation_sigma": 0.08, "lineage_limit": 200000},
+  "seeds": [101, 102, 103, 104, 105, 106],
+  "steps": 1000,
+  "sample_every": 25,
+  "bins": 4,
+  "persistence": 3,
+  "checkpoint_every": 500,
+  "bootstrap_seed": 2026,
+  "conditions": [
+    {"id": "sexual-mutation", "overrides": {}},
+    {"id": "sexual-no-mutation", "overrides": {"mutation_p": 0}},
+    {"id": "asexual-mutation", "overrides": {"mating": "asexual"}}
+  ],
+  "comparisons": [
+    {"control": "sexual-no-mutation", "treatment": "sexual-mutation", "metric": "late_confirmed", "alternative": "greater"},
+    {"control": "asexual-mutation", "treatment": "sexual-mutation", "metric": "late_confirmed", "alternative": "two-sided"},
+    {"control": "sexual-no-mutation", "treatment": "sexual-mutation", "metric": "late_mean_turnover", "alternative": "greater"}
+  ]
+}

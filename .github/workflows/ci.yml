@@ -24,7 +24,7 @@ jobs:
       - name: Build and install package
         run: python -m pip install --no-deps .
       - name: Numeric, adversarial, replay, API and artifact verification
-        run: python -m pytest -q tests/test_models.py tests/test_storage.py tests/test_adversarial.py tests/test_api.py tests/test_ecology_reference.py tests/test_presets.py tests/test_campaign_g.py tests/test_campaign_h.py tests/test_campaign_i.py tests/test_campaign_j.py
+        run: python -m pytest -q tests/test_models.py tests/test_storage.py tests/test_adversarial.py tests/test_api.py tests/test_ecology_reference.py tests/test_presets.py tests/test_campaign_g.py tests/test_campaign_h.py tests/test_campaign_i.py tests/test_campaign_j.py tests/test_campaign_k.py
       - run: python -m pip install "setuptools>=68"
       - name: Build native C++ extension and test exact SIMD path
         env:
@@ -33,7 +33,7 @@ jobs:
       - name: Verify native backend is present
         run: python -c "from aetherlife.acceleration import hardware; assert hardware()['native']; print(hardware())"
       - name: Native differential and legacy tests
-        run: python -m pytest -q tests/test_campaign_i.py tests/test_models.py tests/test_storage.py tests/test_ecology_reference.py tests/test_campaign_g.py tests/test_campaign_j.py
+        run: python -m pytest -q tests/test_campaign_i.py tests/test_models.py tests/test_storage.py tests/test_ecology_reference.py tests/test_campaign_g.py tests/test_campaign_j.py tests/test_campaign_k.py
       - name: Install optional JIT for explicit backend verification
         if: matrix.python == '3.12'
         run: python -m pip install numba==0.65.1
@@ -104,6 +104,10 @@ jobs:
       - run: python -m examples.campaign_j_experiments runs/campaign-j --research runs/campaign-i
       - run: ffprobe -v error -show_streams runs/campaign-j/reaction-diffusion-cinema/film.mp4
       - run: ffprobe -v error -show_streams runs/campaign-j/evolution-cinema/film.mp4
+      - run: python -m examples.campaign_k_experiments runs/campaign-k --workers 2
+      - run: python -m examples.audit_longitudinal runs/campaign-k
+      - run: python -m aetherlife.cli longitudinal --plan examples/plans/longitudinal-extended.json --out runs/campaign-k-extended --workers 2
+      - run: python -m examples.audit_longitudinal runs/campaign-k-extended
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -126,3 +130,5 @@ jobs:
             runs/campaign-i
             campaign-i-benchmark-results.json
             runs/campaign-j
+            runs/campaign-k
+            runs/campaign-k-extended
