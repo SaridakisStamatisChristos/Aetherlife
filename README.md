@@ -1,6 +1,6 @@
 # AetherLife
 
-A CPU-only, offline-first artificial-life and computational ecology laboratory. **v1.0.0 — release-prepared source.** See the release PR for exact-head CI and merge status. Four model families and seven built-in experiments, interactive scientific canvas, deterministic CLI, portable checkpoints and reproducible matched-seed comparisons. No cloud services or LLM calls.
+A CPU-only, offline-first artificial-life and computational ecology laboratory. **v1.2.0rc1 — Campaign H release candidate.** Campaigns A–G are merged; see the Campaign H PR for exact-head CI and merge status. Nine model IDs and fifteen built-in scenarios, interactive scientific canvas, deterministic CLI, portable checkpoints and reproducible matched-seed comparisons. No cloud services or LLM calls.
 
 ## Start
 
@@ -37,6 +37,22 @@ aetherlife export --run runs/demo --format mp4 --fps 24
 
 Use a new output directory every time. `--config '{"width":64,"height":64}'` overrides preset fields (shell quoting varies by OS). See [model reference](docs/models.md), [reproducibility](docs/reproducibility.md), [experiments](docs/experiments.md), [campaign status](docs/campaign-status.md), [evidence ledger](docs/evidence-ledger.md) and [release checklist](docs/release-checklist.md). The original handoff is in [docs/handoff.md](docs/handoff.md).
 
+## Advanced artificial life (Campaign G)
+
+Two-channel Lenia, SmoothLife, Gray–Scott reaction–diffusion, exact toroidal flocking, spatially heterogeneous resources, two-parent recombination and real/fixed8 genotype encoding. All new models support live visualization, checkpoints, CLI runs, experimental sweeps and PNG/MP4 export. Original model contracts and v1 checkpoint compatibility are retained. See [Campaign G contracts, experiments and limits](docs/campaign-g.md). The optional neutral-drift model remains deferred.
+
+## Evolutionary discovery (Campaign H)
+
+Explore real ecology model parameter spaces with novelty search, MAP-Elites and an equal-budget random-search control. Every candidate uses matched training seeds; selected elites use disjoint held-out seeds. Niche metrics, one-factor ablations, paired sign-flip tests, bootstrap intervals and Holm-adjusted p-values are exported with raw replicate records, validated plans, archive maps and state fingerprints.
+
+```sh
+aetherlife discover --plan examples/plans/discovery.json --out runs/discovery
+aetherlife hypotheses --plan examples/plans/hypotheses.json --out runs/hypotheses
+aetherlife niches --checkpoint runs/discovery/map-elites-heldout.npz
+```
+
+[Research methodology, input limits and observed results](docs/campaign-h.md) · [Local scientific results](docs/campaign-h-evidence/summary.json). The research engine is CLI-first and uses no extra dependencies. It does not evolve executable code, prove biological adaptation, or guarantee a search method beats random search. Campaigns I–K remain future work.
+
 ## Verify
 
 ```sh
@@ -46,8 +62,13 @@ python -m playwright install chromium
 python -m pytest -q
 python -m benchmarks.run
 python -m examples.release_experiments runs/release
+python -m examples.campaign_g_experiments runs/campaign-g
+python -m benchmarks.campaign_g
+python -m examples.campaign_h_experiments runs/campaign-h
 ```
 
 FFmpeg export requires `ffmpeg` on PATH. The browser test requires working local Chromium navigation; do not skip it to certify v1.0. No scientific novelty, adaptation, consciousness or open-ended evolution claim is made. Copyright retained by owner; no redistribution license has been assigned.
 
 Verified implementation: [CI matrix](https://github.com/SaridakisStamatisChristos/Aetherlife/actions/runs/46987045886) and [actual Chromium screenshot/timing artifact](https://github.com/SaridakisStamatisChristos/Aetherlife/actions/runs/46987045886/artifacts/15663670898). Release authorization and exact-head verification are tracked in [PR #1](https://github.com/SaridakisStamatisChristos/Aetherlife/pull/1).
+
+Campaign G: [merged PR #2](https://github.com/SaridakisStamatisChristos/Aetherlife/pull/2), [final CI matrix](https://github.com/SaridakisStamatisChristos/Aetherlife/actions/runs/46993329153).
