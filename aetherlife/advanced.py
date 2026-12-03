@@ -127,7 +127,8 @@ def advanced_step(s,kernel):
     elif s.model=='smoothlife':a['field']=smooth_step(a['field'],c)
     elif s.model=='reaction-diffusion':a['channel_u'],a['field']=gray_scott(a['channel_u'],a['field'],c)
     elif s.model=='boids':
-        a['flock_pos'],a['flock_vel']=boid_step(a['flock_pos'],a['flock_vel'],c)
+        from .acceleration import boids
+        a['flock_pos'],a['flock_vel']=boids(a['flock_pos'],a['flock_vel'],c)
         a['field']=boid_field(a['flock_pos'],c['height'],c['width'])
     else:raise ValueError('unknown advanced model')
 

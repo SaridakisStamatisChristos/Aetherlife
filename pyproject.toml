@@ -3,10 +3,11 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 [project]
 name = "aetherlife"
-version = "1.2.0rc1"
+version = "1.3.0rc1"
 requires-python = ">=3.11,<3.14"
 dependencies = ["numpy==2.3.5", "fastapi==0.128.2", "uvicorn==0.48.0", "Pillow==12.3.0", "websockets==16.0"]
 [project.optional-dependencies]
+jit = ["numba==0.65.1"]
 test = ["pytest==9.0.2", "httpx==0.28.1", "playwright==1.57.0"]
 [project.scripts]
 aetherlife = "aetherlife.cli:main"

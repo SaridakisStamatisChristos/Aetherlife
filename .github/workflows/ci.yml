@@ -24,7 +24,22 @@ jobs:
       - name: Build and install package
         run: python -m pip install --no-deps .
       - name: Numeric, adversarial, replay, API and artifact verification
-        run: python -m pytest -q tests/test_models.py tests/test_storage.py tests/test_adversarial.py tests/test_api.py tests/test_ecology_reference.py tests/test_presets.py tests/test_campaign_g.py tests/test_campaign_h.py
+        run: python -m pytest -q tests/test_models.py tests/test_storage.py tests/test_adversarial.py tests/test_api.py tests/test_ecology_reference.py tests/test_presets.py tests/test_campaign_g.py tests/test_campaign_h.py tests/test_campaign_i.py
+      - run: python -m pip install "setuptools>=68"
+      - name: Build native C++ extension and test exact SIMD path
+        env:
+          AETHERLIFE_BUILD_NATIVE: '1'
+        run: python setup.py build_ext --inplace
+      - name: Verify native backend is present
+        run: python -c "from aetherlife.acceleration import hardware; assert hardware()['native']; print(hardware())"
+      - name: Native differential and legacy tests
+        run: python -m pytest -q tests/test_campaign_i.py tests/test_models.py tests/test_storage.py tests/test_ecology_reference.py tests/test_campaign_g.py
+      - name: Install optional JIT for explicit backend verification
+        if: matrix.python == '3.12'
+        run: python -m pip install numba==0.65.1
+      - name: JIT differential and replay gates
+        if: matrix.python == '3.12'
+        run: python -m pytest -q tests/test_campaign_i.py
       - name: Linux install script smoke
         if: runner.os == 'Linux'
         run: |
@@ -41,6 +56,8 @@ jobs:
           aetherlife resume --checkpoint runs/ci-life/checkpoint.npz --steps 10 --out runs/ci-resumed
           aetherlife sweep --preset scarcity-evolution --vary resource.regrowth=0.01,0.03 --seeds 1,2 --steps 10 --out runs/ci-sweep
           aetherlife export --run runs/ci-life --format png
+          aetherlife hardware
+          aetherlife sweep --preset scarcity-evolution --vary resource.regrowth=0.01,0.03 --seeds 1,2 --steps 10 --workers 2 --out runs/ci-parallel
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -83,6 +100,12 @@ jobs:
       - run: ffprobe -v error -show_streams runs/campaign-g/film-gray-scott/film.mp4
       - run: python -m benchmarks.campaign_g > campaign-g-benchmark-results.json
       - run: python -m examples.campaign_h_experiments runs/campaign-h
+      - run: python -m examples.campaign_i_experiments runs/campaign-i
+      - run: python -m pip install numba==0.65.1 "setuptools>=68"
+      - run: python setup.py build_ext --inplace
+        env:
+          AETHERLIFE_BUILD_NATIVE: '1'
+      - run: python -m benchmarks.campaign_i > campaign-i-benchmark-results.json
       - uses: actions/upload-artifact@v4
         with:
           name: scientific-evidence
@@ -92,3 +115,5 @@ jobs:
             runs/campaign-g
             campaign-g-benchmark-results.json
             runs/campaign-h
+            runs/campaign-i
+            campaign-i-benchmark-results.json

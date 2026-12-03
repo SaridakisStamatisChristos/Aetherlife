@@ -93,7 +93,9 @@ def ecology_step(s):
     count=np.bincount(cells[prey],minlength=h*w); shares=np.minimum(c['intake'],R.ravel()/np.maximum(count,1)); E[prey]+=shares[cells[prey]]; R.ravel()[:]-=shares*count; np.maximum(R,0,out=R)
     # Seeded permutations; each prey appears in exactly one cell bucket and is popped once.
     buckets={}; p_rng=s.rng['predation']
-    for i in p_rng.permutation(np.flatnonzero(prey)): buckets.setdefault(int(cells[i]),[]).append(int(i))
+    prey_order=p_rng.permutation(np.flatnonzero(prey))
+    if np.any(pred):
+        for i in prey_order: buckets.setdefault(int(cells[i]),[]).append(int(i))
     eaten=np.zeros(n,bool); predloss=0.
     for i in p_rng.permutation(np.flatnonzero(pred)):
         b=buckets.get(int(cells[i]));
@@ -151,7 +153,8 @@ def step(s):
     if s.tick>=10000: raise ValueError('tick limit reached')
     a=s.arrays; c=s.cfg
     if s.model=='life':
-        old=a['field']; new=life_step(old,c['birth'],c['survival'],c['boundary']); s.extra.update(births=int(((old==0)&(new==1)).sum()),deaths=int(((old==1)&(new==0)).sum())); a['field']=new
+        from .acceleration import life
+        old=a['field']; new=life(old,c['birth'],c['survival'],c['boundary']); s.extra.update(births=int(((old==0)&(new==1)).sum()),deaths=int(((old==1)&(new==0)).sum())); a['field']=new
     elif s.model=='lenia':
         old=a['field']; _,f=kernel(*old.shape,c['radius'],c['ring_center'],c['ring_width']); u=np.fft.irfft2(np.fft.rfft2(old)*f,s=old.shape,axes=(0,1)); G=2*np.exp(-((u-c['mu'])/c['sigma'])**2/2)-1; a['field']=np.clip(old+c['dt']*G,0,1)
     elif s.model not in ECOLOGY_MODELS:
