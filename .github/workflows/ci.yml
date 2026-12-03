@@ -24,7 +24,7 @@ jobs:
       - name: Build and install package
         run: python -m pip install --no-deps .
       - name: Numeric, adversarial, replay, API and artifact verification
-        run: python -m pytest -q tests/test_models.py tests/test_storage.py tests/test_adversarial.py tests/test_api.py tests/test_ecology_reference.py tests/test_presets.py tests/test_campaign_g.py tests/test_campaign_h.py tests/test_campaign_i.py
+        run: python -m pytest -q tests/test_models.py tests/test_storage.py tests/test_adversarial.py tests/test_api.py tests/test_ecology_reference.py tests/test_presets.py tests/test_campaign_g.py tests/test_campaign_h.py tests/test_campaign_i.py tests/test_campaign_j.py
       - run: python -m pip install "setuptools>=68"
       - name: Build native C++ extension and test exact SIMD path
         env:
@@ -33,7 +33,7 @@ jobs:
       - name: Verify native backend is present
         run: python -c "from aetherlife.acceleration import hardware; assert hardware()['native']; print(hardware())"
       - name: Native differential and legacy tests
-        run: python -m pytest -q tests/test_campaign_i.py tests/test_models.py tests/test_storage.py tests/test_ecology_reference.py tests/test_campaign_g.py
+        run: python -m pytest -q tests/test_campaign_i.py tests/test_models.py tests/test_storage.py tests/test_ecology_reference.py tests/test_campaign_g.py tests/test_campaign_j.py
       - name: Install optional JIT for explicit backend verification
         if: matrix.python == '3.12'
         run: python -m pip install numba==0.65.1
@@ -101,6 +101,14 @@ jobs:
       - run: python -m benchmarks.campaign_g > campaign-g-benchmark-results.json
       - run: python -m examples.campaign_h_experiments runs/campaign-h
       - run: python -m examples.campaign_i_experiments runs/campaign-i
+      - run: python -m examples.campaign_j_experiments runs/campaign-j --research runs/campaign-i
+      - run: ffprobe -v error -show_streams runs/campaign-j/reaction-diffusion-cinema/film.mp4
+      - run: ffprobe -v error -show_streams runs/campaign-j/evolution-cinema/film.mp4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check runs/campaign-j/reaction-diffusion-cinema/remotion-entry.mjs
+      - run: node --check runs/campaign-j/evolution-cinema/remotion-entry.mjs
       - run: python -m pip install numba==0.65.1 "setuptools>=68"
       - run: python setup.py build_ext --inplace
         env:
@@ -117,3 +125,4 @@ jobs:
             runs/campaign-h
             runs/campaign-i
             campaign-i-benchmark-results.json
+            runs/campaign-j

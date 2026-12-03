@@ -48,6 +48,8 @@ def main(argv=None):
     a=sub.add_parser('export');a.add_argument('--run',required=True);a.add_argument('--format',choices=['png','mp4'],default='png');a.add_argument('--fps',type=int,default=30)
     for cmd in ('discover','hypotheses'):
         a=sub.add_parser(cmd);a.add_argument('--plan',required=True);a.add_argument('--out',required=True);a.add_argument('--workers',type=int,default=1)
+    a=sub.add_parser('cinema');a.add_argument('--run',required=True);a.add_argument('--out',required=True);a.add_argument('--plan');a.add_argument('--format',choices=['landscape','portrait','preview']);a.add_argument('--fps',type=int);a.add_argument('--video',action='store_true')
+    a=sub.add_parser('brief');a.add_argument('--experiment',required=True);a.add_argument('--out',required=True);a.add_argument('--metric')
     a=sub.add_parser('niches');a.add_argument('--checkpoint',required=True)
     args=p.parse_args(argv)
     old_backend=os.environ.get('AETHERLIFE_BACKEND');old_boids=os.environ.get('AETHERLIFE_BOIDS_BACKEND')
@@ -73,6 +75,13 @@ def main(argv=None):
         elif args.command in ('discover','hypotheses'):
             from .research import discover,hypotheses,read_plan
             result=(discover if args.command=='discover' else hypotheses)(read_plan(args.plan),args.out,workers=args.workers)
+        elif args.command=='cinema':
+            from .cinema import produce,read_json
+            if args.plan and (args.format is not None or args.fps is not None):raise ValueError('--format and --fps belong inside --plan when one is provided')
+            result=produce(args.run,args.out,read_json(args.plan) if args.plan else None,args.video,args.format or 'landscape',24 if args.fps is None else args.fps)
+        elif args.command=='brief':
+            from .brief import brief
+            result=brief(args.experiment,args.out,args.metric)
         elif args.command=='niches':
             from .research import niches
             result=niches(load(args.checkpoint))

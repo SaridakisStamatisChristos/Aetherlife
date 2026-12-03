@@ -1,6 +1,6 @@
 # AetherLife
 
-A CPU-only, offline-first artificial-life and computational ecology laboratory. **v1.2.0rc1 — Campaign H release candidate.** Campaigns A–G are merged; see the Campaign H PR for exact-head CI and merge status. Nine model IDs and fifteen built-in scenarios, interactive scientific canvas, deterministic CLI, portable checkpoints and reproducible matched-seed comparisons. No cloud services or LLM calls.
+An offline-first artificial-life and computational ecology laboratory. **v1.4.0rc1 — Campaign J release candidate.** Campaigns A–I are merged; see the Campaign J PR for exact-head CI and merge status. Nine model IDs and fifteen built-in scenarios, interactive scientific canvas, deterministic CLI, portable checkpoints, reproducible matched-seed comparisons, optional acceleration and cinematic exports. No cloud services or LLM calls.
 
 ## Start
 
@@ -51,7 +51,7 @@ aetherlife hypotheses --plan examples/plans/hypotheses.json --out runs/hypothese
 aetherlife niches --checkpoint runs/discovery/map-elites-heldout.npz
 ```
 
-[Research methodology, input limits and observed results](docs/campaign-h.md) · [Local scientific results](docs/campaign-h-evidence/summary.json). The research engine is CLI-first and uses no extra dependencies. It does not evolve executable code, prove biological adaptation, or guarantee a search method beats random search. Campaigns I–K remain future work.
+[Research methodology, input limits and observed results](docs/campaign-h.md) · [Local scientific results](docs/campaign-h-evidence/summary.json). The research engine is CLI-first and uses no extra dependencies. It does not evolve executable code, prove biological adaptation, or guarantee a search method beats random search. Campaign K remains future research.
 
 ## Verify
 
@@ -101,3 +101,21 @@ aetherlife hypotheses --plan examples/plans/hypotheses.json --workers 4 --out ru
 ```
 
 `--workers 1` is the serial default; `0` detects up to four workers; explicit values 1–8 are accepted. Independent replicate seeds and stable result ordering are unchanged. Parallel sweeps finish the current bounded wave before cancellation; serial cancellation still occurs at tick boundaries. Search decisions are serial; only independent replicates are parallelized. See [Campaign I](docs/campaign-i.md) for precise contracts, measured speed, and verification limits.
+
+
+## Campaign J — simulation cinema and creative handoff
+
+Produce clean, frame-addressed, actual simulation footage without changing the model or requiring another simulation run. The exporter checks recorded frames, configuration and metrics against the source manifest. Choose a 1920×1080 landscape or 1080×1920 portrait output, or 640×360 preview. Smooth deterministic camera moves, exact integer tick-to-frame maps, multi-shot cuts and aspect-preserving placement. Optional silent H.264 MP4 is frame-count checked and fully decoded. No generated or interpolated simulation states.
+
+```sh
+aetherlife run --preset gray-scott-garden --steps 1000 --stride 20 --seed 42 --out runs/garden
+aetherlife cinema --run runs/garden --plan examples/plans/cinema-gray-scott.json --out runs/garden-film --video
+aetherlife cinema --run runs/garden --format portrait --fps 24 --out runs/garden-portrait --video
+aetherlife brief --experiment runs/hypotheses --out runs/hypothesis-script
+aetherlife brief --experiment runs/discovery --out runs/discovery-script
+aetherlife brief --experiment runs/sweep --metric alive --out runs/sweep-script
+```
+
+Each cinema bundle contains lossless PNGs, a source-tick map, scene JSON, timeline, editorial SRT cues, narration text, AetherRendering narration-plan JSON, an AetherMotionStudio supplied-script file, and standalone Remotion/HyperFrames entry files (HyperFrames when video is requested). Existing receiver template registries do not natively ingest arbitrary AetherLife footage; use the standalone entry or external editing. The exported text plans are not timed speech; no TTS or external engine render is claimed. Briefs preserve actual negative/undefined research findings and cross-check descriptive quantities against matched replicate records.
+
+[Campaign J usage, contracts, adapters, evidence and limits](docs/campaign-j.md) · [Observed demo evidence](docs/campaign-j-evidence/report.json). Run `python -m examples.campaign_j_experiments runs/campaign-j --research runs/campaign-i` after generating Campaign I research artifacts. The standalone command also works without `--research` to make the two films and sweep brief.
